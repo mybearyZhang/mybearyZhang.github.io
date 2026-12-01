@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="tasks.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
@@ -42,7 +43,8 @@
 </section>
 
 <section class="demo-zone" id="demos"><div class="wrap">
-<div class="section-head"><h2>Gameplay demos</h2><p>Compare selected excerpts from recorded model runs.</p></div>
+<div class="section-head"><h2>Gameplay demos</h2><p>Compare three featured cases or browse all 19 tasks across 12 games.</p></div>
+<div class="demo-heading"><h3>Featured comparisons</h3><a href="#task-library">Browse all tasks ↓</a></div>
 <div class="tabs" role="tablist" aria-label="Gameplay case studies">
 <button id="tab-gravity" role="tab" aria-controls="case-panel" aria-selected="true">Changed gravity</button>
 <button id="tab-isaac" role="tab" aria-controls="case-panel" aria-selected="false" tabindex="-1">Joint constraints</button>
@@ -55,6 +57,23 @@
 <p class="clip-note" id="clip-note"></p>
 <noscript><p><a href="assets/gravity-heavy.mp4">Increased gravity</a> · <a href="assets/isaac-gpt.mp4">Isaac</a> · <a href="assets/tekken-gpt.mp4">TEKKEN 8</a></p></noscript>
 </article>
+<section class="task-library" id="task-library" aria-labelledby="task-library-title">
+<div class="demo-heading"><h3 id="task-library-title">Task library</h3></div>
+<div class="library-layout">
+  <nav class="game-list" id="game-list" aria-label="Games in the demo library"></nav>
+  <article class="library-detail" id="library-detail" aria-labelledby="library-title">
+    <div class="task-list" id="task-list" role="group" aria-label="Tasks in the selected game"></div>
+    <h4 id="library-title"></h4>
+    <p class="task" id="library-goal"></p>
+    <div class="library-media" id="library-media" hidden>
+      <div class="run-picker" id="run-picker" role="group" aria-label="Available model recordings"></div>
+      <video id="library-video" controls playsinline preload="none"></video>
+      <p class="clip-note" id="library-clip-note"></p>
+    </div>
+    <p class="clip-note" id="library-coverage" role="status"></p>
+  </article>
+</div>
+</section>
 </div></section>
 
 <section class="wrap benchmark" id="benchmark">

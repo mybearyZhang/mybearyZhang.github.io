@@ -106,3 +106,109 @@ compare.addEventListener("click", async () => {
 
 heroVideo.addEventListener("play", () => clips.querySelectorAll("video").forEach(video => video.pause()));
 selectTab(tabs[0]);
+
+const libraryVideo = document.querySelector("#library-video");
+const gameList = document.querySelector("#game-list");
+const taskList = document.querySelector("#task-list");
+const runPicker = document.querySelector("#run-picker");
+const libraryMedia = document.querySelector("#library-media");
+
+function selectRun(run) {
+  libraryVideo.pause();
+  libraryVideo.src = run.clip;
+  libraryVideo.poster = run.poster;
+  libraryVideo.setAttribute("aria-label", `Gameplay excerpt, ${run.model}`);
+  document.querySelector("#library-clip-note").textContent = `Excerpt begins at ${run.start} s in the original recording.`;
+  for (const button of runPicker.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.textContent === run.model));
+  }
+}
+
+function taskHash(game, task) {
+  return `#demo-${game.id}-${task.number}`;
+}
+
+function selectTask(game, task) {
+  gameList.replaceChildren(...taskLibrary.map(item => {
+    const link = document.createElement("a");
+    link.href = taskHash(item, item.tasks[0]);
+    link.setAttribute("aria-current", String(item === game));
+    const gameName = document.createElement("span");
+    gameName.textContent = item.name;
+    const count = document.createElement("span");
+    count.setAttribute("aria-hidden", "true");
+    count.textContent = item.tasks.length;
+    link.append(gameName, count);
+    return link;
+  }));
+
+  taskList.replaceChildren(...game.tasks.map(item => {
+    const link = document.createElement("a");
+    link.href = taskHash(game, item);
+    link.textContent = `Task ${item.number}`;
+    link.setAttribute("aria-current", String(item === task));
+    return link;
+  }));
+  document.querySelector("#library-title").textContent = task.title;
+  document.querySelector("#library-goal").textContent = task.goal;
+
+  const available = task.runs.filter(run => run.clip);
+  libraryVideo.pause();
+  libraryMedia.hidden = available.length === 0;
+  runPicker.replaceChildren(...available.map(run => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = run.model;
+    button.addEventListener("click", () => selectRun(run));
+    return button;
+  }));
+  if (available.length) {
+    selectRun(available[0]);
+  } else {
+    libraryVideo.removeAttribute("src");
+    libraryVideo.removeAttribute("poster");
+    libraryVideo.load();
+  }
+
+  const coverage = document.querySelector("#library-coverage");
+  if (!available.length) {
+    coverage.textContent = "Gameplay recordings for this task are pending.";
+  } else if (available.length < task.runs.length) {
+    coverage.textContent = `${available.length} of ${task.runs.length} recorded model runs have excerpts available here.`;
+  } else {
+    coverage.textContent = "";
+  }
+}
+
+function openTaskFromHash() {
+  const match = /^#demo-(.+)-(\d+)$/.exec(location.hash);
+  if (!match) return false;
+  const game = taskLibrary.find(item => item.id === match[1]);
+  const task = game?.tasks.find(item => item.number === Number(match[2]));
+  if (!task) return false;
+  selectTask(game, task);
+  return true;
+}
+
+for (const nav of [gameList, taskList]) {
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null, "", link.hash);
+    openTaskFromHash();
+    [...nav.querySelectorAll("a")].find(item => item.getAttribute("aria-current") === "true")?.focus({preventScroll:true});
+  });
+}
+window.addEventListener("hashchange", openTaskFromHash);
+if (openTaskFromHash()) {
+  document.querySelector("#task-library").scrollIntoView();
+} else {
+  selectTask(taskLibrary[0], taskLibrary[0].tasks[0]);
+}
+libraryVideo.addEventListener("play", () => {
+  heroVideo.pause();
+  clips.querySelectorAll("video").forEach(video => video.pause());
+});
+heroVideo.addEventListener("play", () => libraryVideo.pause());
+clips.addEventListener("play", () => libraryVideo.pause(), true);
