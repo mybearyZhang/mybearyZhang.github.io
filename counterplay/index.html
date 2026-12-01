@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CounterPlay evaluates how frontier models adapt to changed goals, constraints, and physics across 108 video games and 615 tasks.">
+<meta property="og:title" content="Who Stole My Gravity? · CounterPlay">
+<meta property="og:description" content="Watch frontier models play under changed rules across 108 games and 615 tasks.">
+<meta property="og:image" content="https://mybearyzhang.github.io/counterplay/assets/gravity-light.jpg">
+<title>Who Stole My Gravity? · CounterPlay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142621'/%3E%3Cpath d='M17 45L46 17M31 17h15v15' fill='none' stroke='%23e4faaf' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#top"><span aria-hidden="true">↗</span> CounterPlay</a>
+<nav aria-label="Main navigation"><a href="#demos">Demos</a><a href="#benchmark">Benchmark</a><a href="#paper">Paper</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero wrap">
+<div class="intro">
+<h1>Who Stole<br>My <em>Gravity?</em></h1>
+<p class="subtitle">Probing Frontier Models Beyond Conventional Play</p>
+<p class="deck">Can an agent still play when the rules change? CounterPlay tests how frontier models adapt across 108 video games and 615 tasks.</p>
+<div class="actions"><a class="button primary" href="#demos">Watch the demos <span aria-hidden="true">↓</span></a><a class="button" href="#paper">Paper <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="hero-media">
+<div class="hero-window"><video aria-label="Hollow Knight gameplay under reduced gravity" controls playsinline preload="none" poster="assets/gravity-light.jpg" src="assets/gravity-light.mp4"></video></div>
+<figcaption><span>Hollow Knight</span><span>GPT-6 Astra · 0.2g</span></figcaption>
+</figure>
+</section>
+
+<section class="wrap byline" aria-label="Authors">
+<p>Mingyu Zhang<sup>1,2,*</sup>, Yan Li<sup>1,*</sup>, Yanjie Chen<sup>1</sup>, Siyuan Chen<sup>1,◇</sup>, Tianxi Tan<sup>1,2</sup>, Yuxiang Wu<sup>1</sup>, Mohan Chen<sup>1</sup>, Tianhao Cai<sup>1,◇</sup>, Bowen Ma<sup>1</sup>, Youbin He<sup>1,◇</sup>, Kexuan Zhou<sup>1,◇</sup>, Jiaxin Li<sup>1,2</sup>, Cewu Lu<sup>1,2</sup>, Yong-Lu Li<sup>1,2,†</sup></p>
+<p class="affiliations"><span><sup>1</sup> Shanghai Jiao Tong University</span> <span><sup>2</sup> Shanghai Innovation Institute</span></p>
+<p class="credits">* Equal contribution · † Corresponding author · ◇ Work completed during an internship at Shanghai Jiao Tong University</p>
+</section>
+
+<section class="demo-zone" id="demos"><div class="wrap">
+<div class="section-head"><h2>Gameplay demos</h2><p>Compare selected excerpts from recorded model runs.</p></div>
+<div class="tabs" role="tablist" aria-label="Gameplay case studies">
+<button id="tab-gravity" role="tab" aria-controls="case-panel" aria-selected="true">Changed gravity</button>
+<button id="tab-isaac" role="tab" aria-controls="case-panel" aria-selected="false" tabindex="-1">Joint constraints</button>
+<button id="tab-tekken" role="tab" aria-controls="case-panel" aria-selected="false" tabindex="-1">Reaction deadline</button>
+</div>
+<article id="case-panel" role="tabpanel" aria-labelledby="tab-gravity">
+<div class="case-head"><div><p class="game">Hollow Knight</p><h3>One ascent, three gravity settings</h3></div><button type="button" class="button compare" id="compare">Play all</button></div>
+<p class="task" id="case-task">GPT-6 Astra attempts the same climb at original, increased, and reduced gravity.</p>
+<div class="clips" id="clips"></div>
+<p class="clip-note" id="clip-note"></p>
+<noscript><p><a href="assets/gravity-heavy.mp4">Increased gravity</a> · <a href="assets/isaac-gpt.mp4">Isaac</a> · <a href="assets/tekken-gpt.mp4">TEKKEN 8</a></p></noscript>
+</article>
+</div></section>
+
+<section class="wrap benchmark" id="benchmark">
+<div class="section-head"><h2>The benchmark</h2><p>CounterPlay pairs ordinary gameplay with tasks that change mechanics, goals, or constraints. It probes physical adaptation, fast reactions, memory under interference, and revision across attempts.</p></div>
+<figure><a href="assets/benchmark-protocol.png"><img src="assets/benchmark-protocol.png" loading="lazy" alt="CounterPlay protocol from game selection and task construction to recording and scoring."></a></figure>
+<div class="section-head results"><h2>Model results</h2><p>Across the submitted capability profiles, the strongest models approach the human reference on local rules. Rapid reaction and counterfactual adaptation remain harder.</p></div>
+<figure><a href="assets/capability-profile.png"><img src="assets/capability-profile.png" loading="lazy" alt="Six frontier models compared across capabilities using the human-normalized scores in the submission."></a><figcaption>Capability scores from Figure 4 · Human reference = 100</figcaption></figure>
+</section>
+
+<section class="paper-area" id="paper"><div class="wrap paper">
+<div><h2>Paper</h2><p>Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play</p></div>
+<div class="paper-links"><span class="paper-status">arXiv link pending</span></div>
+</div></section>
+</main>
+<footer class="wrap foot"><a class="brand" href="#top">CounterPlay <span aria-hidden="true">↑</span></a><span>Shanghai Jiao Tong University · Shanghai Innovation Institute</span></footer>
+</body></html>
