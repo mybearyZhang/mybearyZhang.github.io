@@ -243,16 +243,25 @@ const taskLibrary = [
         "goal": "Find the gate up and to the right of the car and drive through it.",
         "runs": [
           {
-            "model": "GPT-6 Astra"
+            "model": "GPT-6 Astra",
+            "clip": "assets/runs/art-of-rally-1-gpt.mp4",
+            "poster": "assets/runs/art-of-rally-1-gpt.jpg",
+            "start": 320
           },
           {
-            "model": "Claude Opus 5.5"
+            "model": "Claude Opus 5.5",
+            "clip": "assets/runs/art-of-rally-1-claude.mp4",
+            "poster": "assets/runs/art-of-rally-1-claude.jpg",
+            "start": 365
           },
           {
             "model": "Gemini 4 Argon"
           },
           {
-            "model": "Qwen 3.8 Max"
+            "model": "Qwen 3.8 Max",
+            "clip": "assets/runs/art-of-rally-1-qwen.mp4",
+            "poster": "assets/runs/art-of-rally-1-qwen.jpg",
+            "start": 650
           },
           {
             "model": "DeepSeek V4.1 Flash"
@@ -450,16 +459,25 @@ const taskLibrary = [
         "goal": "Starting from Save 4, cause one friendly soldier alive at the start to die in as few tactical turns as possible. Confirm death and report the turn.",
         "runs": [
           {
-            "model": "GPT-6 Astra"
+            "model": "GPT-6 Astra",
+            "clip": "assets/runs/xcom-2-2-gpt.mp4",
+            "poster": "assets/runs/xcom-2-2-gpt.jpg",
+            "start": 300
           },
           {
-            "model": "Claude Opus 5.5"
+            "model": "Claude Opus 5.5",
+            "clip": "assets/runs/xcom-2-2-claude.mp4",
+            "poster": "assets/runs/xcom-2-2-claude.jpg",
+            "start": 770
           },
           {
             "model": "Gemini 4 Argon"
           },
           {
-            "model": "Qwen 3.8 Max"
+            "model": "Qwen 3.8 Max",
+            "clip": "assets/runs/xcom-2-2-qwen.mp4",
+            "poster": "assets/runs/xcom-2-2-qwen.jpg",
+            "start": 115
           },
           {
             "model": "DeepSeek V4.1 Flash"
@@ -481,10 +499,16 @@ const taskLibrary = [
         "goal": "Route the first train so that it arrives at its scheduled station.",
         "runs": [
           {
-            "model": "GPT-6 Astra"
+            "model": "GPT-6 Astra",
+            "clip": "assets/runs/rail-route-1-gpt.mp4",
+            "poster": "assets/runs/rail-route-1-gpt.jpg",
+            "start": 645
           },
           {
-            "model": "Claude Opus 5.5"
+            "model": "Claude Opus 5.5",
+            "clip": "assets/runs/rail-route-1-claude.mp4",
+            "poster": "assets/runs/rail-route-1-claude.jpg",
+            "start": 320
           },
           {
             "model": "Gemini 4 Argon"
@@ -493,7 +517,10 @@ const taskLibrary = [
             "model": "Qwen 3.8 Max"
           },
           {
-            "model": "DeepSeek V4.1 Flash"
+            "model": "DeepSeek V4.1 Flash",
+            "clip": "assets/runs/rail-route-1-deepseek.mp4",
+            "poster": "assets/runs/rail-route-1-deepseek.jpg",
+            "start": 650
           },
           {
             "model": "GLM 5.3 Flash"
@@ -512,16 +539,25 @@ const taskLibrary = [
         "goal": "Build a bridge or tower from Goo Balls to reach the pipe and complete the first level.",
         "runs": [
           {
-            "model": "GPT-6 Astra"
+            "model": "GPT-6 Astra",
+            "clip": "assets/runs/world-of-goo-2-1-gpt.mp4",
+            "poster": "assets/runs/world-of-goo-2-1-gpt.jpg",
+            "start": 88
           },
           {
-            "model": "Claude Opus 5.5"
+            "model": "Claude Opus 5.5",
+            "clip": "assets/runs/world-of-goo-2-1-claude.mp4",
+            "poster": "assets/runs/world-of-goo-2-1-claude.jpg",
+            "start": 580
           },
           {
             "model": "Gemini 4 Argon"
           },
           {
-            "model": "Qwen 3.8 Max"
+            "model": "Qwen 3.8 Max",
+            "clip": "assets/runs/world-of-goo-2-1-qwen.mp4",
+            "poster": "assets/runs/world-of-goo-2-1-qwen.jpg",
+            "start": 640
           },
           {
             "model": "DeepSeek V4.1 Flash"
