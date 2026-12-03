@@ -30,7 +30,6 @@ function comparisonTask(game,task){
     const run=task.runs.find(r=>r.model===model.name);
     const card=element('figure','model-card');card.style.setProperty('--model-color',model.color);
     const caption=element('figcaption','model-caption');caption.append(element('strong','',model.name));
-    if(run?.score!==undefined&&run.score!==null)caption.append(element('span','score',`${run.score}% completion`));
     card.append(caption);
     if(run?.clip){
       const video=makeVideo(run,`${game.name}, Task ${task.number}, ${model.name}`);
@@ -51,7 +50,9 @@ function comparisonTask(game,task){
   });
   function update(){play.textContent=[...grid.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)?'Pause clips':'Play available clips';}
   grid.addEventListener('play',update,true);grid.addEventListener('pause',update,true);grid.addEventListener('ended',update,true);
-  head.append(title,play);article.append(head,element('p','task-goal',task.goal),grid);return article;
+  const lenses={'tekken-8':['rapid','Rapid Reaction'],'isaac':['constraints','Instruction Following'],'dying-light-2':task.number===4?['feedback','Feedback Self-Improvement']:['precision','Fine Motor Control'],'metro-exodus':['world','World Modeling'],'art-of-rally':['precision','Fine Motor Control'],'celeste':['precision','Fine Motor Control'],'hollow-knight':task.number===1?['precision','Fine Motor Control']:['physics','Counterfactual Adaptation'],'xcom-2':['constraints','Instruction Following'],'rail-route':['world','World Modeling'],'world-of-goo-2':['world','World Modeling'],'tainted-grail':['spatial','Spatial Reasoning'],'outward':['world','World Modeling']};
+  const lens=lenses[game.id];const axis=element('a','task-axis',`Case lens / ${lens[1]} · see the explained case ↗`);axis.href=`#case-${lens[0]}`;
+  head.append(title,play);article.append(head,axis,element('p','task-goal',task.goal),grid);return article;
 }
 function renderGallery(){
   gallery.querySelectorAll('video').forEach(v=>v.pause());const fragment=document.createDocumentFragment();let tasks=0,runs=0;
@@ -69,9 +70,10 @@ for(const model of models){const label=element('span','',model.name);label.style
 completeOnly.addEventListener('change',renderGallery);
 renderGallery();
 function openHash(){
-  let hash=location.hash;if(hash==='#demos'||hash==='#task-library'){document.querySelector('#main-experiments').scrollIntoView();return;}
+  let hash=location.hash;if(hash==='#demos'||hash==='#task-library'){document.querySelector('#raw-library').open=true;document.querySelector('#raw-library').scrollIntoView();return;}
   const match=/^#demo-(.+)-(\d+)$/.exec(hash);if(!match)return;
   const game=taskLibrary.find(g=>g.id===match[1]);if(!game||!game.tasks.some(t=>t.number===Number(match[2])))return;
+  document.querySelector('#raw-library').open=true;
   if(activeGame!=='all'&&activeGame!==game.id||completeOnly.checked){activeGame=game.id;completeOnly.checked=false;renderGallery();}
   requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView());
 }
@@ -95,6 +97,7 @@ for(const d of diagnostics){
  const fig=element('figure','paper-figure');const link=element('a');link.href='assets/studies/diagnostics.pdf';link.target='_blank';link.rel='noopener';const img=element('img');img.src=`assets/studies/${d.id}.webp`;img.loading='lazy';img.alt=`${d.id.toUpperCase()} panel from the paper: ${d.name}`;link.append(img);fig.append(link);body.append(copy,fig);article.append(title,body);
  let clips=(d.clips??[]).map(([stem,label])=>({clip:stem+'.mp4',poster:stem+'.jpg',label}));
  for(const [slug,num,name] of d.related??[]){const task=taskLibrary.find(g=>g.id===slug)?.tasks.find(t=>t.number===num);const run=task?.runs.find(r=>r.model===name&&r.clip);if(run)clips.push({...run,label:d.id==='d4'?['0.1× speed','0.25× speed','0.5× speed'][num-1]:name});}
+ const caseMap={d1:'physics',d2:'memory',d3:'feedback',d4:'rapid'};const caseLink=element('a','diagnostic-case-link','See the corresponding capability case and robot task ↗');caseLink.href=`#case-${caseMap[d.id]}`;article.append(caseLink);
  addClipGrid(article,clips,d.clipNote);article.append(element('p','method-note',d.note));document.querySelector('#diagnostic-panels').append(article);
 }
 const generationClips=['gpt','claude','gemini','native_h3'].map((id,i)=>({clip:`assets/studies/generation-${id}.mp4`,poster:`assets/studies/generation-${id}.jpg`,label:['GPT → CWM / H3','Claude → CWM / H3','Gemini → CWM / H3','H3 without proxy'][i]}));

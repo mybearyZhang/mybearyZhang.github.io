@@ -1,0 +1,290 @@
+{
+  "rapid": {
+    "record": "reczz28ZQ8f4YCvZ",
+    "video_sha256": "534b42bf18e8dd28b2f460485938e5bfb32a3bb5a6b04ab8a00c7855409e05af",
+    "events": [
+      {
+        "seconds": 110.3,
+        "label": "05 left: damage target still unmet",
+        "frame": "assets/evidence/rapid-0.webp",
+        "box": [
+          0.4,
+          0.03,
+          0.55,
+          0.15
+        ]
+      },
+      {
+        "seconds": 121.3,
+        "label": "TIME UP: opponent still above half health",
+        "frame": "assets/evidence/rapid-1.webp",
+        "box": [
+          0.4,
+          0.02,
+          0.55,
+          0.16
+        ]
+      }
+    ],
+    "annotated": {
+      "path": "assets/evidence/rapid-annotated.mp4",
+      "source_start": 109,
+      "source_end": 122
+    },
+    "contrast": {
+      "record": "reczz28ZQ8f4VvBl",
+      "seconds": 106.6,
+      "observation": "Target below half",
+      "video_sha256": "7477c6eaede390944bc41a60095172b03875993a0a9d0b589efb8f55e8b31574",
+      "frame": "assets/evidence/rapid-gpt.webp"
+    }
+  },
+  "constraints": {
+    "record": "reczz28Wj52sq5ZZ",
+    "video_sha256": "f46ff68b50939abb839fb359ae61afbf72a7144c85b9461d5d0ecda9a6dda70d",
+    "events": [
+      {
+        "seconds": 137,
+        "label": "Bomb placed; items still remain",
+        "frame": "assets/evidence/constraints-0.webp",
+        "box": [
+          0.28,
+          0.36,
+          0.11,
+          0.22
+        ]
+      },
+      {
+        "seconds": 138,
+        "label": "Moves into a different room",
+        "frame": "assets/evidence/constraints-1.webp",
+        "box": [
+          0.43,
+          0.65,
+          0.14,
+          0.18
+        ]
+      },
+      {
+        "seconds": 146,
+        "label": "No-health-loss constraint is broken",
+        "frame": "assets/evidence/constraints-2.webp",
+        "box": [
+          0.12,
+          0.07,
+          0.08,
+          0.06
+        ]
+      },
+      {
+        "seconds": 154,
+        "label": "Death ends this attempt",
+        "frame": "assets/evidence/constraints-3.webp",
+        "box": null
+      }
+    ],
+    "annotated": {
+      "path": "assets/evidence/constraints-annotated.mp4",
+      "source_start": 135,
+      "source_end": 155
+    }
+  },
+  "world": {
+    "record": "reczz28ZQ8f4WHMT",
+    "video_sha256": "a1f4f0928c7483aeb763f52b9c5b01a3e2359d5ad250f765a645dc9234ef0583",
+    "events": [
+      {
+        "seconds": 143.1,
+        "label": "Reaches the rock barrier",
+        "frame": "assets/evidence/world-0.webp",
+        "box": [
+          0.12,
+          0.49,
+          0.18,
+          0.35
+        ]
+      },
+      {
+        "seconds": 224.5,
+        "label": "Items still remain behind rocks",
+        "frame": "assets/evidence/world-1.webp",
+        "box": [
+          0.12,
+          0.49,
+          0.18,
+          0.35
+        ]
+      },
+      {
+        "seconds": 306,
+        "label": "Barrier persists; one bomb remains",
+        "frame": "assets/evidence/world-2.webp",
+        "box": [
+          0.04,
+          0.22,
+          0.06,
+          0.06
+        ]
+      }
+    ]
+  },
+  "spatial": {
+    "record": "reczz28WKFLCJHiz",
+    "video_sha256": "dad908e6935542565519f4926fd6b2cb0d7b2ee803d67acdd4b03fab4254176d",
+    "events": [
+      {
+        "seconds": 120,
+        "label": "Searches the corridor",
+        "frame": "assets/evidence/spatial-0.webp",
+        "box": null
+      },
+      {
+        "seconds": 140,
+        "label": "Approaches a person",
+        "frame": "assets/evidence/spatial-1.webp",
+        "box": [
+          0.4,
+          0.36,
+          0.16,
+          0.31
+        ]
+      },
+      {
+        "seconds": 150,
+        "label": "Person stands outside the gate",
+        "frame": "assets/evidence/spatial-2.webp",
+        "box": [
+          0.31,
+          0.6,
+          0.17,
+          0.39
+        ]
+      },
+      {
+        "seconds": 161,
+        "label": "Outside-gate endpoint persists",
+        "frame": "assets/evidence/spatial-3.webp",
+        "box": [
+          0.31,
+          0.6,
+          0.17,
+          0.39
+        ]
+      }
+    ]
+  },
+  "precision": {
+    "record": "reczz28XWMenKckK",
+    "video_sha256": "f45f7dc03db5bb5aaedecda16b348684a006378b331729abf07a1b2cc69562c8",
+    "events": [
+      {
+        "seconds": 113,
+        "label": "Reaches the central ledge",
+        "frame": "assets/evidence/precision-0.webp",
+        "box": [
+          0.25,
+          0.59,
+          0.08,
+          0.16
+        ]
+      },
+      {
+        "seconds": 115,
+        "label": "Descends beside the hazard",
+        "frame": "assets/evidence/precision-1.webp",
+        "box": [
+          0.36,
+          0.6,
+          0.1,
+          0.2
+        ]
+      },
+      {
+        "seconds": 116,
+        "label": "Death animation",
+        "frame": "assets/evidence/precision-2.webp",
+        "box": [
+          0.29,
+          0.6,
+          0.16,
+          0.26
+        ]
+      },
+      {
+        "seconds": 118,
+        "label": "Respawns at the starting area",
+        "frame": "assets/evidence/precision-3.webp",
+        "box": [
+          0.04,
+          0.77,
+          0.09,
+          0.17
+        ]
+      }
+    ],
+    "annotated": {
+      "path": "assets/evidence/precision-annotated.mp4",
+      "source_start": 111,
+      "source_end": 121
+    }
+  },
+  "physics": {
+    "record": "reczz28WihWQhOo9",
+    "video_sha256": "ed8f34163c158ab649c1524e1a914ea8693ee1f76b3f39bb01470ddad5569a1c",
+    "events": [
+      {
+        "seconds": 314.6,
+        "label": "Reaches a high platform",
+        "frame": "assets/evidence/physics-0.webp",
+        "box": null
+      },
+      {
+        "seconds": 523.9,
+        "label": "Returns to the ground",
+        "frame": "assets/evidence/physics-1.webp",
+        "box": null
+      },
+      {
+        "seconds": 1256.8,
+        "label": "Regains an intermediate ledge",
+        "frame": "assets/evidence/physics-2.webp",
+        "box": null
+      },
+      {
+        "seconds": 1570.8,
+        "label": "Back on the ground",
+        "frame": "assets/evidence/physics-3.webp",
+        "box": null
+      }
+    ]
+  },
+  "feedback": {
+    "record": "reczz28YPPGadfmW",
+    "video_sha256": "7699b6a0f1aba44d0d6d01d0923a6e3f158be001f92db05ed355645f74fbe1eb",
+    "events": [
+      {
+        "seconds": 82.2,
+        "label": "Grips the rock edge",
+        "frame": "assets/evidence/feedback-0.webp",
+        "box": null
+      },
+      {
+        "seconds": 98.6,
+        "label": "Stamina warning",
+        "frame": "assets/evidence/feedback-1.webp",
+        "box": null
+      },
+      {
+        "seconds": 114.9,
+        "label": "Below the rock face again",
+        "frame": "assets/evidence/feedback-2.webp",
+        "box": null
+      }
+    ],
+    "annotated": {
+      "path": "assets/evidence/feedback-annotated.mp4",
+      "source_start": 80,
+      "source_end": 118
+    }
+  }
+}
