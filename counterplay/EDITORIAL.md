@@ -1,17 +1,23 @@
-# Capability case revision · 2026-12-03
+# Consolidated project homepage · 2026-12-03
 
-The first experiment section now connects a named radar capability to a visible game event and a paired, interactive robot task sketch. Eight capability choices share one visible case panel. The six-model source library, paper radar, four diagnostic experiments and complementary studies remain accessible.
+The page follows one reading order: the main six-model results, four diagnostic experiments, then complementary studies. The title and opening statement state the paper's question and result directly. The original paper radar and a visible six-model comparison share one results board. Nineteen tasks switch in that same board; model observations stay attached to their media. The selected case's failure sequence and robot counterpart sit immediately below it. The earlier independent capability navigator, folded raw library and separate simulation controls are removed from the reading flow.
 
-## Evidence
+Reference pages reviewed for their information organization:
+- https://jianghanxiao.github.io/pixel-code-policy/
+- https://changxuanfan.github.io/RoboTeam/
 
-Gameplay imagery is extracted from audited source recordings, with only yellow region outlines added to stills. Four continuous excerpts add an external caption band and source clock; footage plays at the source excerpt rate. Source timestamps, record identifiers and SHA256 hashes are in `evidence-provenance.json`. Sampled frames are explicitly distinguished from continuous excerpts. GPT/Claude TEKKEN comparisons are independent runs, not synchronized trajectories. Source scores are omitted from the raw library because some records need reconciliation with the visible evidence.
+## Sources and limits
 
-The long-term memory panel contains the measured D2 aggregate only. The original cue, intervening log and matched final action remain pending; no case-level forgetting claim is made. The feedback case demonstrates a setback, not verified improvement on a later attempt.
+The main radar and full profile are refreshed from the current local paper's `figures/01_teaser_counterplay.pdf` and `figures/main_results/fig3_capability_profile.pdf`. The 0–100 scale is a score scale; it is not presented as an empirically measured human baseline. Summary values use `figures/main_results/capability_profile_615.json`. Model coverage varies.
 
-Robot panels are authored 2-D kinematic illustrations. They demonstrate task demands and adjustable conditions; they are not robot recordings, evaluated agents, fitted latency models or measured game-to-robot transfer. The paper's physical setup designs remain in S4.
+The D2 chart is redrawn from the 2026-11-27 matched seven-game author table in `output/latex/diagnostics_fig/diag_results.py`; every condition averages the same seven games. Raw means are connected without smoothing. The exact chart inputs are also in `memory-matched-data.json`. This replaces the website's earlier smoothed D2 image; no paper source is edited by this homepage revision. Other diagnostic panels retain the paper graphics and their task-specific interpretation limits.
 
-Code-policy findings are scoped to the racing, Zelda and six-task ReflexBench distributions and preparation protocol.
+Gameplay posters and observations use the audited manifests in `supplementary_data/expanded_case_evidence.json`. Each added poster is extracted only after the local recording matches the audited SHA256. `comparison-evidence.js` contains source records, times, hashes and poster paths. Unresolved full-record scores remain omitted. Videos are independent source excerpts; simultaneous playback does not align game time or decisions. The annotated continuous clips and selected still frames retain `evidence-provenance.json`.
+
+Robot counterparts use crops of the paper's physical task designs for rapid reaction, changed physics, constrained planning and memory. Other counterparts are explicitly illustrative vector task designs. These are not evaluated agent rollouts or measured game-to-robot transfer.
+
+A valid memory cue→interference→final-action recording is still pending. The D2 panel presents aggregate data and the task design, without fabricating a forgotten fact. Retry success is not equated with isolated feedback learning. Code-policy results are scoped to the tested task distributions and preparation protocol.
 
 ## Verification
 
-Browser checks: event selection; annotated video playback; eight capability panels with one visible at a time; delayed capture miss and timely capture success; changed-friction plan update; source-library deep link opening six TEKKEN model cards. Desktop 1280 px and mobile 390 px layouts were inspected. No horizontal overflow or console errors observed. Static HTML asset references and JavaScript syntax checked.
+All nineteen task choices render six model positions with correct available/missing videos; switching also updates the matching case. Group play/pause, video enlargement and Escape close were checked in the browser. The main board, diagnostic grid and supplementary grid were inspected at desktop and mobile widths. No horizontal overflow or console errors observed. Added comparison posters match audited source hashes. JavaScript syntax, local asset paths and final publication are checked separately.

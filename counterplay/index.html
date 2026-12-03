@@ -11,97 +11,60 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142621'/%3E%3Cpath d='M17 45L46 17M31 17h15v15' fill='none' stroke='%23e4faaf' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="tasks.js" defer></script>
-<script src="site.js" defer></script>
 <script src="stories.js" defer></script>
+<script src="comparison-evidence.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap nav">
-<a class="brand" href="#top"><span aria-hidden="true">↗</span> CounterPlay</a>
-<nav aria-label="Main navigation"><a href="#capability-cases">Capability cases</a><a href="#diagnostics">Diagnostics</a><a href="#supplementary">Further studies</a><a href="#paper">Paper</a></nav>
-</div></header>
-
+<a class="skip-link" href="#main-experiments">Skip to results</a>
+<header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#top">↗ CounterPlay</a><div><a href="#main-experiments">1 · Six-model comparison</a><a href="#diagnostics">2 · Diagnostics</a><a href="#supplementary">3 · Further studies</a></div></nav></header>
 <main id="top">
 <section class="hero wrap">
-<div class="intro">
-<h1>Who Stole<br>My <em>Gravity?</em></h1>
-<p class="subtitle">See the failure. Understand the robotic demand.</p>
-<p class="deck">A missed deadline. A broken constraint. A rule that changed. Games let us expose these failures cheaply and repeatedly; paired robot task sketches show why the same demands matter beyond games.</p>
-<div class="actions"><a class="button primary" href="#case-rapid">See the missed deadline <span aria-hidden="true">↓</span></a><a class="button" href="#paper">Paper <span aria-hidden="true">↗</span></a></div>
-</div>
-<figure class="hero-media">
-<div class="hero-window"><video aria-label="Annotated TEKKEN 8 clip: Claude misses the damage deadline" controls playsinline preload="none" poster="assets/evidence/rapid-0.webp" src="assets/evidence/rapid-annotated.mp4"></video></div>
-<figcaption><span>Rapid Reaction · TEKKEN 8</span><span>05 left → TIME UP · Claude</span></figcaption>
-</figure>
-</section>
-
-<section class="wrap byline" aria-label="Authors">
+<p class="project-name">CounterPlay</p>
+<h1>Who Stole My Gravity?</h1>
+<p class="paper-title">Probing Frontier Models Beyond Conventional Play</p>
+<div class="byline" aria-label="Authors">
 <p>Mingyu Zhang<sup>1,2,*</sup>, Yan Li<sup>1,*</sup>, Yanjie Chen<sup>1</sup>, Siyuan Chen<sup>1,◇</sup>, Tianxi Tan<sup>1,2</sup>, Yuxiang Wu<sup>1</sup>, Mohan Chen<sup>1</sup>, Tianhao Cai<sup>1,◇</sup>, Bowen Ma<sup>1</sup>, Youbin He<sup>1,◇</sup>, Kexuan Zhou<sup>1,◇</sup>, Jiaxin Li<sup>1,2</sup>, Cewu Lu<sup>1,2</sup>, Yong-Lu Li<sup>1,2,†</sup></p>
 <p class="affiliations"><span><sup>1</sup> Shanghai Jiao Tong University</span> <span><sup>2</sup> Shanghai Innovation Institute</span></p>
 <p class="credits">* Equal contribution · † Corresponding author · ◇ Work completed during an internship at Shanghai Jiao Tong University</p>
+</div>
+<p class="hero-claim">Frontier agents struggle when the <strong>rules change</strong> or the <strong>world moves too fast.</strong></p>
+<p class="hero-explanation">We change goals, constraints and physics inside games to reveal where interactive control breaks—and which interventions recover it.</p>
+<div class="scope-strip" aria-label="Benchmark scope"><span><strong>108</strong> games</span><span><strong>615</strong> tasks</span><span><strong>6</strong> frontier models</span><span><strong>8</strong> capability axes</span><span class="paper-status">Paper · arXiv link pending</span></div>
 </section>
-
-<nav class="study-route wrap" aria-label="Explore the experiments">
-<a href="#capability-cases"><span>01</span> Capability → failure → robot <b>↗</b></a>
-<a href="#diagnostics"><span>02</span> Four diagnostic experiments <b>↗</b></a>
-<a href="#supplementary"><span>03</span> Beyond gameplay <b>↗</b></a>
-</nav>
-
-<section class="capability-intro wrap" id="capability-cases">
-<div class="section-head"><div><p class="eyebrow">01 / UNDERSTAND THE FAILURE</p><h2>What does this<br>case actually test?</h2></div><div><p>Select a capability. Each case names a radar axis, shows the decisive evidence and pairs it with a robot task that exposes the same demand.</p><p class="evidence-legend"><span>Game: recorded evidence</span><span>Robot: illustrative kinematics</span></p></div></div>
-<nav id="capability-map" class="capability-map" aria-label="Radar capabilities"></nav>
-<p class="reading-guide">Read a case in three steps: <strong>What must go right?</strong> → <strong>Where does the trajectory break?</strong> → <strong>Why would a robot need this ability?</strong></p>
+<section class="section wrap" id="main-experiments">
+<header class="section-heading"><p class="eyebrow">1 / MAIN RESULTS</p><h2>Even the best scores stay low on adaptation and rapid reaction.</h2><p>GPT leads overall on available records. Across all six models, the best scores stay below <strong>40 for changed physics</strong> and <strong>20 for rapid reaction.</strong></p></header>
+<div class="results-board">
+<aside class="profile-panel" id="capability-results"><h3>The paper’s capability profile</h3><figure class="radar-figure"><a href="assets/studies/radar.pdf" target="_blank" rel="noopener"><img src="assets/studies/radar.webp" alt="Original paper radar comparing six models across eight capabilities; score scale up to 100." width="2000" height="1753"></a><figcaption>Original paper radar · score scale 0–100 · click to enlarge</figcaption></figure><div class="score-callouts"><p><strong>&gt;80</strong><span>GPT &amp; Claude<br>local rules</span></p><p><strong>37.2</strong><span>best changed-physics<br>composite</span></p><p><strong>19.7</strong><span>best rapid-reaction<br>composite</span></p></div><p class="small-note">Composite scores on available valid records; model coverage differs. Memory rankings are particularly sensitive to task composition.</p><details class="data-details"><summary>Full scores and evaluation coverage</summary><img src="assets/capability-profile.png" alt="Full capability result table and model coverage" loading="lazy"><p class="small-note">The supplementary also reports a common-task comparison on 419 tasks.</p></details></aside>
+<div class="comparison-panel" id="comparison-board">
+<div class="comparison-topline"><h3>See what the models actually do</h3><span>19 tasks · 12 games · 60 clips</span></div>
+<div class="task-shortcuts" role="group" aria-label="Featured six-model comparisons"><button type="button" data-task="tekken-8/3">Timing · TEKKEN 8 <small>6/6 videos</small></button><button type="button" data-task="isaac/4">Constraints · Isaac <small>6/6 videos</small></button></div>
+<label class="task-picker">Browse all 19 task comparisons<select id="task-select" aria-controls="comparison-gallery"></select></label>
+<div id="comparison-gallery" aria-live="polite"></div>
+</div></div>
+<div id="case-explanation"></div>
 </section>
-<section class="evidence-stories"><div class="wrap" id="evidence-stories"></div></section>
-<section class="main-study" id="main-experiments"><div class="wide-wrap">
-<div class="section-head"><div><p class="eyebrow">01 / MAIN EXPERIMENTS</p><h2>Inspect the wider<br>six-model comparison.</h2></div><p>Start with the explained cases above, then inspect the broader source collection. Every task below identifies the capability it illustrates; raw clips alone do not establish the cause of a failure.</p></div>
-<div class="results-block" id="capability-results"><div class="section-head"><div><p class="eyebrow">THE BIG PICTURE</p><h2>The capability gap</h2></div><p>The radar from the paper puts all six models against the human reference. Conventional play is stronger; changed physics, rapid reaction, memory and improvement across retries remain harder.</p></div>
-<figure class="paper-figure radar-figure"><a href="assets/studies/radar.pdf" target="_blank" rel="noopener"><img src="assets/studies/radar.webp" loading="lazy" alt="The paper’s six-model radar across eight capabilities, with Human = 100."></a><figcaption>Original radar from the paper · Human = 100 · Open the figure to inspect the full resolution.</figcaption></figure>
-<details class="figure-details"><summary>Full capability results</summary><figure class="paper-figure"><a href="assets/capability-profile.png" target="_blank" rel="noopener"><img src="assets/capability-profile.png" loading="lazy" alt="Full six-model capability scores from the main experiment."></a></figure></details>
-</div><details class="raw-library" id="raw-library"><summary>Explore 19 source tasks across 12 games · six-model comparison</summary><div class="model-key" id="model-key" aria-label="Compared models"></div>
-<div class="gallery-toolbar"><div class="filters" id="game-filters" role="group" aria-label="Filter games"></div><label class="complete-filter"><input type="checkbox" id="complete-only"> Complete six-model recordings</label></div>
-<p class="gallery-note" id="gallery-count" role="status"></p>
-<a class="radar-jump" href="#capability-results">View the capability radar ↓</a>
-<div id="comparison-gallery" class="comparison-gallery"></div>
-<p class="gallery-note">Each video is an excerpt from an independent run. “Play available clips” starts the excerpts together; their source times and decision steps are not aligned. Source scores are omitted here: a full-record score is not a visual diagnosis of the shown excerpt.</p>
-</details></div></section>
-
-<section class="diagnostic-study" id="diagnostics"><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">02 / DIAGNOSTIC EXPERIMENTS</p><h2>What explains<br>the boundary?</h2></div><p>Four experiments vary the conditions of interaction: physical dynamics, competing instructions, retries with retained feedback and the speed of the world.</p></div>
-<nav class="diagnostic-nav" aria-label="Diagnostic experiments"><a href="#diagnostic-d1">D1 · Physics</a><a href="#diagnostic-d2">D2 · Memory</a><a href="#diagnostic-d3">D3 · Retries</a><a href="#diagnostic-d4">D4 · Game speed</a></nav>
-<div id="diagnostic-panels"></div>
+<section class="section tinted" id="diagnostics"><div class="wrap">
+<header class="section-heading"><p class="eyebrow">2 / FOUR DIAGNOSTIC EXPERIMENTS</p><h2>Changing the conditions recovers some initial failures.</h2><p>Each experiment changes one condition of interaction. The result and its scope sit beside the corresponding plot.</p></header>
+<div class="diagnostic-grid" id="diagnostic-panels"></div>
 </div></section>
-
-<section class="further-study" id="supplementary"><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">03 / COMPLEMENTARY STUDIES</p><h2>Beyond gameplay</h2></div><p>Can models realize rules, execute in time and select useful visual evidence? The additional studies examine these questions, then extend the task-design principle to physical setups.</p></div>
-<article class="study-card" id="study-generation"><div class="study-header"><div><p class="eyebrow">S1 / GAME GENERATION</p><h3>Does the rule survive generation?</h3></div><p>Three models construct engine scenes or condition the same MiniMax H3 renderer. Here a forward-pointing boost must push the kart backward.</p></div>
+<section class="section wrap" id="supplementary"><header class="section-heading"><p class="eyebrow">3 / COMPLEMENTARY STUDIES</p><h2>Probe the rules, the control loop and the visual evidence.</h2><p>Generation, execution and visual selection test different parts of the interaction loop. Robot task designs explain why these demands matter beyond games.</p></header><div class="supp-grid"><article class="study-card" id="study-generation"><div class="study-header"><div><p class="eyebrow">S1 / GAME GENERATION</p><h3>Engine scenes preserve rules more reliably.</h3></div><p>Three models construct engine scenes or condition the same MiniMax H3 renderer. Here a forward-pointing boost must push the kart backward.</p></div>
 <div class="generation-grid" id="generation-clips"></div>
-<div class="table-wrap"><table><caption>Rule passes and physical consistency · 10 conventional + 10 unconventional requests per system</caption><thead><tr><th>Route / model</th><th>Conventional /10</th><th>Unconventional /10</th><th>No physics issue /20</th></tr></thead><tbody>
+<details class="data-details"><summary>Full numerical results</summary><div class="table-wrap"><table><caption>Rule passes and physical consistency · 10 conventional + 10 unconventional requests per system</caption><thead><tr><th>Route / model</th><th>Conventional /10</th><th>Unconventional /10</th><th>No physics issue /20</th></tr></thead><tbody>
 <tr><th>Engine · GPT</th><td>10</td><td>10</td><td>17</td></tr><tr><th>Engine · Claude</th><td>10</td><td>9</td><td>18</td></tr><tr><th>Engine · Gemini</th><td>9</td><td>10</td><td>14</td></tr>
 <tr><th>CWM / H3 · GPT</th><td>8</td><td>8</td><td>2</td></tr><tr><th>CWM / H3 · Claude</th><td>7</td><td>2</td><td>0</td></tr><tr><th>CWM / H3 · Gemini</th><td>7</td><td>9</td><td>0</td></tr><tr><th>H3 without proxy</th><td>7</td><td>2</td><td>0</td></tr>
-</tbody></table></div><p class="finding">Engine construction generally preserves the requested rules. Attractive generated video can still contain inconsistent physical consequences.</p></article>
-
-<article class="study-card" id="study-execution"><div class="study-header"><div><p class="eyebrow">S2 / EXECUTION MODES</p><h3>Move fast corrections<br>into the policy.</h3></div><p>Compare direct actions, chunks, code policies, dual systems and standalone controllers across racing, Zelda and ReflexBench.</p></div>
+</tbody></table></div></details><p class="finding">Engine construction generally preserves the requested rules. Attractive generated video can still contain inconsistent physical consequences.</p></article><article class="study-card" id="study-execution"><div class="study-header"><div><p class="eyebrow">S2 / EXECUTION MODES</p><h3>Prepared code helps on structured, reactive tasks.</h3></div><p>Compare direct actions, chunks, code policies, dual systems and standalone controllers across racing, Zelda and ReflexBench.</p></div>
 <figure class="paper-figure"><a href="assets/studies/execution.pdf" target="_blank" rel="noopener"><img src="assets/studies/execution.webp" loading="lazy" alt="The paper’s execution-mode comparison for racing, Zelda and ReflexBench."></a><figcaption>Original execution-mode figure. Racing score, Zelda progress and ReflexBench success use different scales and protocols.</figcaption></figure>
-<div class="table-wrap"><table><caption>ReflexBench · successes /90 episodes at each separately evaluated checkpoint</caption><thead><tr><th>Checkpoint</th><th>GPT</th><th>Claude</th><th>Gemini</th></tr></thead><tbody><tr><th>Unplanned code</th><td>0/90</td><td>0/90</td><td>0/90</td></tr><tr><th>First-frame program</th><td>20/90</td><td>10/90</td><td>1/90</td></tr><tr><th>Refinement 1</th><td>42/90</td><td>59/90</td><td>24/90</td></tr><tr><th>Refinement 2</th><td>55/90</td><td>64/90</td><td>27/90</td></tr><tr><th>Refinement 3</th><td>65/90</td><td>69/90</td><td>24/90</td></tr><tr><th>Refinement 4</th><td>78/90</td><td>66/90</td><td>41/90</td></tr><tr><th>Refinement 5</th><td>77/90</td><td>71/90</td><td>45/90</td></tr></tbody></table></div>
-<div class="distribution-context"><h4>What task distribution makes code effective?</h4><div class="distribution-grid"><div><strong>Racing</strong><p>Repeated steering and braking favor reusable local control rules.</p></div><div><strong>Zelda</strong><p>Spatial subgoals and action sequences allow several execution interfaces to succeed.</p></div><div><strong>ReflexBench</strong><p>Six reactive tasks × three speeds × five runs per checkpoint. Repeated, structured sensor–action demands favor prepared feedback loops.</p></div></div><p>These results support prepared programs on the tested task distribution. They do not establish an advantage on open-ended planning, changing objectives or held-out dynamics. Unplanned code is 0/90 for all three models; task fit and preparation matter together.</p></div></article>
-
-<article class="study-card" id="study-visual"><div class="study-header"><div><p class="eyebrow">S3 / VISUAL SELECTION</p><h3>Do models look<br>where people look?</h3></div><p>People and models steer a clear window over blurred gameplay: 15 matched trials from 14 sources, with timing and window size examined separately.</p></div>
+<details class="data-details"><summary>Full numerical results</summary><div class="table-wrap"><table><caption>ReflexBench · successes /90 episodes at each separately evaluated checkpoint</caption><thead><tr><th>Checkpoint</th><th>GPT</th><th>Claude</th><th>Gemini</th></tr></thead><tbody><tr><th>Unplanned code</th><td>0/90</td><td>0/90</td><td>0/90</td></tr><tr><th>First-frame program</th><td>20/90</td><td>10/90</td><td>1/90</td></tr><tr><th>Refinement 1</th><td>42/90</td><td>59/90</td><td>24/90</td></tr><tr><th>Refinement 2</th><td>55/90</td><td>64/90</td><td>27/90</td></tr><tr><th>Refinement 3</th><td>65/90</td><td>69/90</td><td>24/90</td></tr><tr><th>Refinement 4</th><td>78/90</td><td>66/90</td><td>41/90</td></tr><tr><th>Refinement 5</th><td>77/90</td><td>71/90</td><td>45/90</td></tr></tbody></table></div></details>
+<p class="finding"><strong>Task distribution matters.</strong> Repeated racing corrections and six reactive ReflexBench tasks suit reusable rules. Unplanned code is 0/90 for all three models; the higher scores follow task-specific preparation and refinement. These results do not establish a general advantage on open-ended tasks.</p></article><article class="study-card" id="study-visual"><div class="study-header"><div><p class="eyebrow">S3 / VISUAL SELECTION</p><h3>Visual agreement leaves task utility untested.</h3></div><p>People and models steer a clear window over blurred gameplay: 15 matched trials from 14 sources, with timing and window size examined separately.</p></div>
 <figure class="paper-figure"><a href="assets/studies/visual.pdf" target="_blank" rel="noopener"><img src="assets/studies/visual.webp" loading="lazy" alt="Visual-selection protocol and similarity results for humans, three models and spatial baselines."></a><figcaption>Observable window selection measures which evidence is revealed. It does not measure internal attention.</figcaption></figure>
-<div class="table-wrap"><table><caption>Agreement with human selections · mean map similarity (SIM)</caption><thead><tr><th>Observer / reference</th><th>SIM</th><th>Fixed radius</th><th>Gain over time shift</th></tr></thead><tbody><tr><th>Human leave-one-out</th><td>0.5102</td><td>0.4217</td><td>—</td></tr><tr><th>GPT</th><td>0.3926</td><td>0.3917</td><td>+0.0400</td></tr><tr><th>Claude</th><td>0.3542</td><td>0.3314</td><td>+0.0283</td></tr><tr><th>Gemini</th><td>0.4412</td><td>0.3934</td><td>+0.0554</td></tr><tr><th>Spatial prior</th><td>0.6343</td><td>—</td><td>—</td></tr></tbody></table></div>
-<p class="finding">Human agreement does not establish task utility. Content-blind spatial references score highly; whether selection cues improve executed gameplay remains untested.</p></article>
-
-<article class="study-card" id="study-robots"><div class="study-header"><div><p class="eyebrow">S4 / EMBODIED TASK DESIGN</p><h3>Same goal.<br>Changed physical conditions.</h3></div><p>Game-inspired setups vary target swing speed, ramp tilt, planning constraints and covered-cue swaps.</p></div>
-<figure class="paper-figure"><a href="assets/studies/robots.pdf" target="_blank" rel="noopener"><img src="assets/studies/robots.webp" loading="lazy" alt="Four proposed physical setups for reaction speed, changed physics, constrained planning and memory."></a><figcaption>Physical setup designs from the paper complement the interactive robot sketches beside each game case. Neither is a measured transfer result.</figcaption></figure></article>
-</div></section>
-<section class="wrap benchmark" id="benchmark"><div class="section-head"><h2>How CounterPlay works</h2><p>108 games, 615 tasks. Player-visible observations, declared controls, repeatable starts and independently scored task outcomes.</p></div><figure class="paper-figure"><a href="assets/benchmark-protocol.png" target="_blank" rel="noopener"><img src="assets/benchmark-protocol.png" loading="lazy" alt="CounterPlay benchmark construction and evaluation protocol."></a></figure></section>
-
-<section class="paper-area" id="paper"><div class="wrap paper">
-<div><h2>Paper</h2><p>Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play</p></div>
-<div class="paper-links"><span class="paper-status">arXiv link pending</span></div>
-</div></section>
-</main>
-<footer class="wrap foot"><a class="brand" href="#top">CounterPlay <span aria-hidden="true">↑</span></a><span>Shanghai Jiao Tong University · Shanghai Innovation Institute</span></footer>
+<details class="data-details"><summary>Full numerical results</summary><div class="table-wrap"><table><caption>Agreement with human selections · mean map similarity (SIM)</caption><thead><tr><th>Observer / reference</th><th>SIM</th><th>Fixed radius</th><th>Gain over time shift</th></tr></thead><tbody><tr><th>Human leave-one-out</th><td>0.5102</td><td>0.4217</td><td>—</td></tr><tr><th>GPT</th><td>0.3926</td><td>0.3917</td><td>+0.0400</td></tr><tr><th>Claude</th><td>0.3542</td><td>0.3314</td><td>+0.0283</td></tr><tr><th>Gemini</th><td>0.4412</td><td>0.3934</td><td>+0.0554</td></tr><tr><th>Spatial prior</th><td>0.6343</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<p class="finding">Human agreement does not establish task utility. Content-blind spatial references score highly; whether selection cues improve executed gameplay remains untested.</p></article><article class="study-card" id="study-robots"><div class="study-header"><div><p class="eyebrow">S4 / EMBODIED TASK DESIGN</p><h3>Carry the same demands into robot tasks.</h3></div><p>Game-inspired setups vary target swing speed, ramp tilt, planning constraints and covered-cue swaps.</p></div>
+<figure class="paper-figure"><a href="assets/studies/robots.pdf" target="_blank" rel="noopener"><img src="assets/studies/robots.webp" loading="lazy" alt="Four proposed physical setups for reaction speed, changed physics, constrained planning and memory."></a><figcaption>Four task designs from the paper. These motivate the benchmark; they are not measured game-to-robot transfer results.</figcaption></figure></article></div></section>
+<section class="wrap closing" id="paper"><details class="data-details" id="benchmark"><summary>Benchmark protocol · observations, actions and scoring</summary><p>Agents use player-visible observations and declared controls. Repeatable starts and independently scored outcomes make changes in goals and mechanics testable.</p><img src="assets/benchmark-protocol.png" alt="CounterPlay construction and evaluation protocol" loading="lazy"></details><p><strong>Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play</strong><br><span class="small-note">Paper · arXiv link pending</span></p></section>
+</main><footer class="wrap foot"><a href="#top">CounterPlay ↑</a><span>Shanghai Jiao Tong University · Shanghai Innovation Institute</span></footer>
+<dialog id="media-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><h3 id="dialog-title"></h3><button type="button" id="close-dialog" aria-label="Close video">×</button></div><div id="dialog-media"></div><p id="dialog-description"></p></dialog>
 </body></html>
