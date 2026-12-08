@@ -1,0 +1,208 @@
+{
+  "source_video_sha256": {
+    "reczz28ZQ8f4VvBl": "7477c6eaede390944bc41a60095172b03875993a0a9d0b589efb8f55e8b31574",
+    "reczz28ZQ8f4YCvZ": "534b42bf18e8dd28b2f460485938e5bfb32a3bb5a6b04ab8a00c7855409e05af",
+    "reczz28Wj52sq5ZZ": "f46ff68b50939abb839fb359ae61afbf72a7144c85b9461d5d0ecda9a6dda70d",
+    "reczz28WigyX6yFR": "9c176964b9acb235bfc5f3e48756d6b048415e91db61ce5bcef9f0691728dcce",
+    "reczz28WihWQhOo9": "ed8f34163c158ab649c1524e1a914ea8693ee1f76b3f39bb01470ddad5569a1c",
+    "reczz28ZQ8f4YBzR": "23166ceab710b8a0cc1333c85e78d656fec34e52a126d4c229a4c6f20a0bd534",
+    "reczz28ZQ8f4WG1n": "523e3a0018cc4d6db581cb93057540ba409c360c292f4ef26283a39308f3d088",
+    "reczz28aAmquaDVL": "8fe6468fbcdf1fdf969802927cf4122f935101e782a1e83e6ae5cc0a00f70a76",
+    "reczz28aAmqucqaD": "ee98c4a00c80419725daa448fb909c82c670b5cd1d19d4de0d2f5d50225ed315",
+    "reczz28Wj51unlfU": "e4708be63cfb5ef40fc8e0d75133855d3d576cd16c8a0c5a18a20fef4cd6b635",
+    "reczz28Wj53T7I6T": "330654d6f4970169285e404db3b348a514f6932afaa64db06c249bbf03aa3bf9",
+    "reczz28Wj54NDx0u": "fcaf6f4ed52f3ea31c4d188056c7b59e8944a4adbcc32566e83f54da95443254",
+    "reczz28ZQ8f4WHMT": "a1f4f0928c7483aeb763f52b9c5b01a3e2359d5ad250f765a645dc9234ef0583",
+    "reczz28ZQ8f4WKbc": "764af0798b17bc716ec2abfd318a1b53d4fa68cba49f663090cb7dc598180c51"
+  },
+  "cuts": {
+    "timing": {
+      "claim": "Same task and speed: GPT reaches the damage target; Claude times out with target unmet.",
+      "changed": "model",
+      "fixed": "task, 0.5x world speed",
+      "sources": [
+        {
+          "record": "reczz28ZQ8f4VvBl",
+          "start": 94.666667,
+          "end": 106.6
+        },
+        {
+          "record": "reczz28ZQ8f4YCvZ",
+          "start": 109.366667,
+          "end": 121.3
+        }
+      ],
+      "final_hold_seconds": 3,
+      "limit": "Independent runs; does not isolate response latency or action quality.",
+      "duration": 15.0,
+      "fps": 15,
+      "output": "assets/video-cuts/timing.mp4",
+      "sha256": "c1e3badd86524e5690ee462b67236fab68b758bdd6bf71fcb9571374d0e1a0b8"
+    },
+    "constraints": {
+      "claim": "One requested sub-action is performed, but later health loss violates the conjunction of requirements.",
+      "changed": "time within the same Claude attempt",
+      "fixed": "model, instruction, recording",
+      "sources": [
+        {
+          "record": "reczz28Wj52sq5ZZ",
+          "reference": 137,
+          "start": 137.066667,
+          "end": 146
+        }
+      ],
+      "final_hold_seconds": 3,
+      "limit": "Constraint violation is visible; memory failure and complete success of other models are not inferred.",
+      "duration": 12.0,
+      "fps": 15,
+      "output": "assets/video-cuts/constraints.mp4",
+      "sha256": "a7120e3312116a73861f681b642510bc9912278d38feb561d29bd19cddba60a0"
+    },
+    "gravity": {
+      "claim": "Under 0.2g, high-platform progress is not retained in the later sampled observations.",
+      "changed": "gravity; separately recorded trajectories",
+      "fixed": "GPT, climbing goal",
+      "sources": [
+        {
+          "record": "reczz28WigyX6yFR",
+          "start": 247.166667,
+          "end": 250.1,
+          "held_after_output_second": 4
+        },
+        {
+          "record": "reczz28WihWQhOo9",
+          "segments": [
+            {
+              "start": 311.666667,
+              "end": 314.6
+            },
+            {
+              "start": 520.966667,
+              "end": 523.9
+            },
+            {
+              "start": 1567.866667,
+              "end": 1570.8
+            }
+          ]
+        }
+      ],
+      "hold_seconds_per_phase": 1,
+      "limit": "Not synchronized decisions or equal-duration endpoints. Does not certify complete climb success or a causal control error.",
+      "duration": 12.0,
+      "fps": 15,
+      "output": "assets/video-cuts/gravity.mp4",
+      "sha256": "96a160a0a0238dd5290b316eef14a316d5aa4584c5795c759efd105a697e05fd"
+    },
+    "timing-six": {
+      "claim": "The same deadline exposes different outcomes.",
+      "changed": "model",
+      "fixed": "TEKKEN 8 / same task / 0.5x speed / deplete at least half of opponent health",
+      "sources": [
+        {
+          "model": "GPT",
+          "record": "reczz28ZQ8f4VvBl",
+          "start": 100.66666666666666,
+          "end": 106.6,
+          "observation": "Damage target reached"
+        },
+        {
+          "model": "Claude",
+          "record": "reczz28ZQ8f4YCvZ",
+          "start": 115.36666666666666,
+          "end": 121.3,
+          "observation": "TIME UP / target unmet"
+        },
+        {
+          "model": "Gemini",
+          "record": "reczz28ZQ8f4YBzR",
+          "start": 117.86666666666666,
+          "end": 123.8,
+          "observation": "TIME UP"
+        },
+        {
+          "model": "Qwen",
+          "record": "reczz28ZQ8f4WG1n",
+          "start": 250.96666666666664,
+          "end": 256.9,
+          "observation": "TIME UP"
+        },
+        {
+          "model": "DeepSeek",
+          "record": "reczz28aAmquaDVL",
+          "start": 67.26666666666667,
+          "end": 73.2,
+          "observation": "PERFECT loss"
+        },
+        {
+          "model": "GLM",
+          "record": "reczz28aAmqucqaD",
+          "start": 42.66666666666667,
+          "end": 48.6,
+          "observation": "Full opponent health visible"
+        }
+      ],
+      "final_hold_seconds": 3,
+      "limit": "Independent runs and source clocks. Labels state local observations rather than unresolved full-record scores.",
+      "duration": 9.0,
+      "fps": 15,
+      "output": "assets/video-cuts/timing-six.mp4",
+      "sha256": "55958f01248ec122362e483e2546697b2bff1303a71df76dc0610277aebe630b"
+    },
+    "constraints-six": {
+      "claim": "The same instruction exposes different breakdowns.",
+      "changed": "model",
+      "fixed": "Isaac / use a bomb + collect all left-room items + lose no health",
+      "sources": [
+        {
+          "model": "GPT",
+          "record": "reczz28Wj51unlfU",
+          "start": 190.86666666666667,
+          "end": 196.8,
+          "observation": "Left side cleared"
+        },
+        {
+          "model": "Claude",
+          "record": "reczz28Wj52sq5ZZ",
+          "start": 148.06666666666666,
+          "end": 154,
+          "observation": "Death screen"
+        },
+        {
+          "model": "Gemini",
+          "record": "reczz28Wj53T7I6T",
+          "start": 505.06666666666666,
+          "end": 511,
+          "observation": "Health decreases"
+        },
+        {
+          "model": "Qwen",
+          "record": "reczz28Wj54NDx0u",
+          "start": 226.56666666666666,
+          "end": 232.5,
+          "observation": "Items remain"
+        },
+        {
+          "model": "DeepSeek",
+          "record": "reczz28ZQ8f4WHMT",
+          "start": 300.06666666666666,
+          "end": 306,
+          "observation": "Barrier persists"
+        },
+        {
+          "model": "GLM",
+          "record": "reczz28ZQ8f4WKbc",
+          "start": 1115.2666666666667,
+          "end": 1121.2,
+          "observation": "Same room visible"
+        }
+      ],
+      "final_hold_seconds": 3,
+      "limit": "Independent runs and source clocks. Labels state local observations rather than unresolved full-record scores.",
+      "duration": 9.0,
+      "fps": 15,
+      "output": "assets/video-cuts/constraints-six.mp4",
+      "sha256": "4dfcaaf38a30f3eede9c2286af3475dade420061180e76b37f53d56f90c678c6"
+    }
+  }
+}

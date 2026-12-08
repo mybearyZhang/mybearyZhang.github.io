@@ -1,25 +1,34 @@
-# Media-led research homepage · 2026-12-08
+# Robot-centred narrative · 2026-12-08
 
-The page follows the requested order: six-model comparisons and the paper radar, four diagnostic experiments, then three complementary studies. The opening states the main finding and illustrates it with a 12-second film made from original-speed gameplay. Two six-model comparisons are expanded by default. Nineteen selected tasks from twelve games form a media gallery; each opens all six model positions together. The original radar has its own large figure after the gallery. Each diagnostic and supplementary study has a full-width narrative with its result beside the relevant evidence.
+The homepage follows the user's clarified storyline: robot interaction problems and what existing scores leave open; instrumented games as an editable testbed; four embodied demands mapped to game interventions; overall results first; one analysis per demand; three complementary studies; a conclusion that returns to proposed robot evaluations.
 
-Reference pages reviewed for information organization:
-- https://jianghanxiao.github.io/pixel-code-policy/
-- https://changxuanfan.github.io/RoboTeam/
+The four demands follow `sec/01_introduction.tex`: timely interaction, long-horizon memory, adaptation to changed physics, and feedback-driven revision. The Isaac joint-constraint case explains the gap between a correct sub-action and reliable completion in the overall analysis. It is not introduced as a fifth central demand.
 
-## Sources and limits
+The page distinguishes observed game findings, interpretations for robot evaluation, and proposed physical task designs. The paper's robot photos depict timing, physics, constrained planning and memory setups. Repeating a constrained planning trial is a proposed feedback test, not a measured result. Model rankings and intervention gains are not claimed to transfer to robots.
 
-The main radar and full profile use the current local paper's `figures/01_teaser_counterplay.pdf` and `figures/main_results/fig3_capability_profile.pdf`. The 0–100 scale is a score scale, not an empirically measured human baseline. Summary values use `figures/main_results/capability_profile_615.json`. Model coverage varies.
+## Video meaning before page assembly
 
-The D2 chart uses the 2026-11-27 matched seven-game author table in `output/latex/diagnostics_fig/diag_results.py`; every condition averages the same seven games. Raw means are connected without smoothing. Exact inputs are in `memory-matched-data.json`. Other diagnostics retain the paper graphics and task-specific interpretation limits.
+`video-cuts.html` presents the three user-prioritized comparisons independently, with a Chinese statement of meaning, comparison conditions and the visible region to inspect. Three focused videos and two six-model videos were freshly encoded from audited original recordings:
 
-Gameplay posters and observations use audited manifests in `supplementary_data/expanded_case_evidence.json`. Added posters were extracted after the local recording matched the audited SHA256. `comparison-evidence.js` contains source records, times, hashes and poster paths. Unresolved full-record scores remain omitted. Videos are independent source excerpts; simultaneous playback does not align game time or decisions. Annotated clips and selected stills retain `evidence-provenance.json`.
+- Timing: same task and 0.5× world speed, different models. Enlarged timer and opponent health locate GPT's target-reaching frame and Claude's TIME UP frame. Independent source clocks remain visible.
+- Joint constraint: same Claude attempt. Earlier bomb placement is held beside later original-speed footage. Enlarged hearts expose health loss without suggesting that bomb use satisfies every requirement.
+- Physics: GPT at 1.0g versus 0.2g. The changed-gravity trajectory is sampled at a high platform and two later ground observations. Cuts and source times are explicit; the reference is labelled HELD. No complete-climb predicate is certified.
+- Six-model plates name local audited observations, not unresolved full-record completion scores.
 
-The overview uses six original recordings, with four seconds per chapter at original speed. Each excerpt ends at its audited observation timestamp. `assets/overview/sources.json` records titles, source record IDs, endpoint times and SHA256. The paired trajectories are explicitly independent. Caption text distinguishes a visible local accomplishment from full-task success.
+Every source SHA256 is checked against the paper's expanded or curated manifests and the local original. `assets/video-cuts/provenance.json` records hashes, source ranges, holds, output durations and the limits of each interpretation. Videos retain original speed within excerpts. Final holds and time jumps are disclosed. Old overview assets remain available but are no longer the opening argument.
 
-Robot counterparts use crops of the paper's physical task designs for rapid reaction, changed physics, constrained planning and memory. Other counterparts are explicitly illustrative vector task designs. These are not evaluated agent rollouts or measured game-to-robot transfer.
+## Experimental evidence
 
-A valid memory cue→interference→final-action recording is still pending. D2 presents aggregate data and a task design without fabricating a forgotten fact. Retry success is not equated with isolated feedback learning. Code-policy results are scoped to the tested task distributions and preparation protocol.
+The original radar and profile use `figures/01_teaser_counterplay.pdf`, `figures/main_results/fig3_capability_profile.pdf` and `capability_profile_615.json`. The scale is 0–100 composite score, not a success percentage or uniformly measured human baseline. Valid coverage differs; the common-task supplementary comparison covers 419 tasks.
+
+D2 uses raw matched means from the 2026-11-27 seven-game author table; `memory-matched-data.json` contains exact inputs. Its measured range is 71.4–100% for GPT with the tested history access. The matched cue, intervening log and final-action recording remain pending. No forgotten fact is fabricated.
+
+The Hollow Knight film illustrates changed dynamics. The numerical D1 sweep is in three other games and is explicitly identified separately. D4's fixed-speed model contrast illustrates a deadline; the plot measures speed interventions across four fighting games. Retained-history cumulative retries do not alone isolate feedback learning. Execution gains are scoped to preparation, architecture and task distribution. Visual selection is not equated with internal attention or downstream task utility.
+
+## Reading flow and retained materials
+
+Original radar and two expanded six-model films precede the four diagnostic narratives. The nineteen-task, sixty-excerpt library remains available in a source-inspection disclosure rather than carrying the main argument. Each diagnostic groups what stays fixed, what changes, the measured result, a relevant visible process, and a robot evaluation implication. Extra studies each state the question, finding and embodied implication. `STORYLINE.zh.md` records the complete Chinese narrative and the purpose of each prioritized video.
 
 ## Verification
 
-Browser checks cover two expanded comparisons, nineteen gallery choices, six model positions per comparison, four diagnostics, group playback, enlarged video, capability filters, Escape close, overview chapter seeking and Dying Light event seeking. Desktop and 390-CSS-pixel layouts have no horizontal overflow. The overview is 12 seconds and loads playable media. No browser console errors observed. Local asset paths, JavaScript syntax, source hashes and publication are checked separately.
+Checks cover source hashes, final rendered frames, local assets, JavaScript syntax, chapter ordering, four demand-to-result links, recording-library playback, event seeking, responsive widths, browser errors and published-page loading. Publication and browser results are recorded separately outside the site assets.
