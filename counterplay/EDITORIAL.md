@@ -19,3 +19,7 @@ Four diagnostic cards represent timing, memory, physics and feedback. D2 uses ra
 ## Verification
 
 The primary check for this revision is source-level reuse: unchanged source CSS, preserved template component hierarchy, and original player/navigation code. Browser checks also cover section navigation, gallery selection, six-model playback, enlarged original-template player, four diagnostic selections, robot views, three extra studies, table interaction, and responsive widths. Verification results are recorded outside the site in `output/counterplay-template-verification.json`.
+
+## Follow-up: ability-first navigation and author size
+
+The user requested capabilities as the first comparison entry point and smaller author names. Eight ability chips and eight template gallery cards replace game-name entry points. All nineteen playable cases remain accessible through capability-specific case selectors. Hollow Knight 1.0g and Dying Light tree jumping are classified as fine control, preserving the prior case lens. The memory category shows the measured matched-game plot, robot counterpart and an explicit case-recording-pending note rather than invented six-model media. The original template stylesheet remains untouched; author names are set to 14px (13px on phones) in the data/content extension stylesheet at the user's request.

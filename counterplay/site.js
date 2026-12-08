@@ -25,8 +25,20 @@ const robotSpecs={
 function robotBridge(type,compact=false){const r=robotSpecs[type]??robotSpecs.constraints,root=el('aside',compact?'robot-bridge compact':'robot-bridge');const img=el('img');img.src=`assets/evidence/robot-${r.asset}.webp`;img.alt=r.name;img.loading='lazy';const copy=el('div');copy.append(el('span','robot-tag','ROBOT COUNTERPART'),el('h4','',r.name),el('p','',r.change),el('small','',r.tag+' · no measured transfer claim'));root.append(img,copy);return root;}
 const types={'tekken-8':'timing','isaac':'constraints','dying-light-2':'feedback','metro-exodus':'constraints','art-of-rally':'precision','celeste':'precision','hollow-knight':'physics','xcom-2':'constraints','rail-route':'world','world-of-goo-2':'world','tainted-grail':'spatial','outward':'world'};
 const preferred={'tekken-8':3,'isaac':4,'dying-light-2':4,'tainted-grail':3,'hollow-knight':3};
-const gameOrder=['tekken-8','isaac','dying-light-2','hollow-knight','celeste','tainted-grail','metro-exodus','art-of-rally','xcom-2','rail-route','world-of-goo-2','outward'];
-let activeGame='tekken-8',activeTask=3;
+const abilityGroups=[
+ {id:'timing',label:'Rapid Reaction',demand:'Act before the window closes.',preferred:'tekken-8/3'},
+ {id:'physics',label:'Counterfactual Adaptation',demand:'Update control when physics changes.',preferred:'hollow-knight/3'},
+ {id:'memory',label:'Long-Term Memory',demand:'Retain earlier information through interference.',preferred:null},
+ {id:'feedback',label:'Feedback-based Revision',demand:'Use a setback to change the next attempt.',preferred:'dying-light-2/4'},
+ {id:'constraints',label:'Instruction Following',demand:'Meet the goal and every constraint.',preferred:'isaac/4'},
+ {id:'precision',label:'Fine Motor Control',demand:'Keep precise movement within tolerance.',preferred:'celeste/3'},
+ {id:'spatial',label:'Spatial Reasoning',demand:'Satisfy the requested spatial relation.',preferred:'tainted-grail/3'},
+ {id:'world',label:'World Modeling',demand:'Connect actions to their consequences.',preferred:'world-of-goo-2/1'}
+];
+function taskAbility(game,task){if((game.id==='hollow-knight'&&task.number===1)||(game.id==='dying-light-2'&&task.number===5))return 'precision';return types[game.id];}
+const abilityTasks=taskLibrary.flatMap(game=>game.tasks.map(task=>({game,task,key:`${game.id}/${task.number}`,ability:taskAbility(game,task)})));
+function chooseAbility(id){activeAbility=id;const group=abilityGroups.find(x=>x.id===id);if(group.preferred){const [game,num]=group.preferred.split('/');activeGame=game;activeTask=Number(num);}renderGame();}
+let activeAbility='timing',activeGame='tekken-8',activeTask=3;
 const disputed=new Set(['reczz28Wj53T7I6T','reczz28Wj54NDx0u','reczz28WKFLCJHiz']);
 const shortObs={reczz28ZQ8f4VvBl:'Target met',reczz28ZQ8f4YCvZ:'TIME UP',reczz28ZQ8f4YBzR:'TIME UP',reczz28ZQ8f4WG1n:'TIME UP',reczz28aAmquaDVL:'PERFECT loss',reczz28aAmqucqaD:'Clip endpoint',reczz28Wj51unlfU:'Left side cleared',reczz28Wj52sq5ZZ:'Death',reczz28Wj53T7I6T:'Health lost',reczz28Wj54NDx0u:'Items remain',reczz28ZQ8f4WHMT:'Barrier persists',reczz28ZQ8f4WKbc:'Same room'};
 const checkSpecs={reczz28Wj51unlfU:[null,null,null],reczz28Wj52sq5ZZ:[true,null,false],reczz28Wj53T7I6T:[true,null,false],reczz28Wj54NDx0u:[null,false,null],reczz28ZQ8f4WHMT:[null,false,null],reczz28ZQ8f4WKbc:[null,null,null]};
@@ -34,10 +46,16 @@ function metricFor(run,task){if(!run)return {label:'Not evaluated',value:null,te
 function sourceRecord(run){return 'https://sii-czxy.feishu.cn/wiki/I9qfwoIfKiRJinkOxNNcE77nnYQ?table=tbluCT5Z62RvZYT0&view=vewUTA0L7p&record='+run.record;}
 function metricBar(run,task,color){const m=metricFor(run,task),root=el('div','metric');const line=el('div','metric-label');line.append(el('span','',m.label),el('strong','',m.text));root.append(line);const track=el('div','metric-track');track.style.setProperty('--model',color);if(m.value!==null&&m.value!==undefined){track.setAttribute('role','meter');track.setAttribute('aria-label',m.label);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(m.value));track.setAttribute('aria-valuetext',m.text);const fill=el('span',m.bound==='lower'?'lower-bound':'');fill.style.width=`${m.value}%`;track.append(fill);}else track.classList.add('unmeasured');root.append(track);if(m.reason)root.title=m.reason;return root;}
 function renderGame(){
- pauseAll();document.querySelectorAll('#game-tabs [role=tab]').forEach(b=>{const on=b.dataset.game===activeGame;b.setAttribute('aria-selected',String(on));b.classList.toggle('on',on);b.tabIndex=on?0:-1;});
- const game=taskLibrary.find(g=>g.id===activeGame),task=game.tasks.find(t=>t.number===activeTask),root=$('#game-panel');root.replaceChildren();root.setAttribute('aria-labelledby',`game-tab-${game.id}`);
- const heading=el('div','comparison-head'),copy=el('div');copy.append(el('h3','',game.name),el('p','',task.goal));heading.append(copy);
- const controls=el('div','comparison-controls');if(game.tasks.length>1){const label=el('label','task-select','Task '),select=el('select');select.setAttribute('aria-label',`${game.name} task`);game.tasks.forEach(t=>{const option=el('option','',t.title);option.value=t.number;option.selected=t.number===activeTask;select.append(option);});select.addEventListener('change',()=>{activeTask=Number(select.value);renderGame();});label.append(select);controls.append(label);}
+ pauseAll();document.querySelectorAll('#game-tabs [role=tab]').forEach(b=>{const on=b.dataset.ability===activeAbility;b.setAttribute('aria-selected',String(on));b.classList.toggle('on',on);b.tabIndex=on?0:-1;});
+ const group=abilityGroups.find(g=>g.id===activeAbility),root=$('#game-panel');root.replaceChildren();root.dataset.ability=activeAbility;root.setAttribute('aria-labelledby',`ability-tab-${group.id}`);
+ if(activeAbility==='memory'){
+  root.append(el('h3','',group.label),el('p','beh-text','Earlier requirement → intervening tasks → delayed action.'));
+  const plot=el('figure','cp-plot'),img=el('img');img.src='assets/studies/d2-matched.svg';img.alt='Matched seven-game initial-requirement adherence';plot.append(img);root.append(plot,el('p','beh-text','Matched seven-game result available; case recording and intervening log pending.'));
+  const link=el('a','arrow-link','Open the memory diagnostic');link.href='#diagnostic-d2';root.append(link,robotBridge('memory',true));return;
+ }
+ const cases=abilityTasks.filter(x=>x.ability===activeAbility),game=taskLibrary.find(g=>g.id===activeGame),task=game.tasks.find(t=>t.number===activeTask);
+ const heading=el('div','comparison-head'),copy=el('div');copy.append(el('h3','',group.label),el('p','',`${game.name} · ${task.title}`),el('p','',task.goal));heading.append(copy);
+ const controls=el('div','comparison-controls');if(cases.length>1){const label=el('label','task-select','Case '),select=el('select');select.setAttribute('aria-label',`${group.label} case`);cases.forEach(({game:g,task:t,key})=>{const option=el('option','',`${g.name.replace('The Binding of Isaac: Rebirth','Isaac').replace('Tainted Grail: The Fall of Avalon','Tainted Grail').replace('Outward Definitive Edition','Outward')} · ${t.title}`);option.value=key;option.selected=g.id===activeGame&&t.number===activeTask;select.append(option);});select.addEventListener('change',()=>{const [game,num]=select.value.split('/');activeGame=game;activeTask=Number(num);renderGame();});label.append(select);controls.append(label);}
  const play=el('button','pill play-group','▶ Play all · 9s');play.type='button';controls.append(play);heading.append(controls);root.append(heading);
  const scroll=el('div','six-scroll'),grid=el('div','six-grid');
  models.forEach(model=>{
@@ -49,19 +67,21 @@ function renderGame(){
  });
  scroll.append(grid);root.append(scroll);
  const note=activeGame==='tekken-8'&&task.number===3?'Opponent health removed at the selected frame · dashed marker = 50% target · ≥50% is a lower bound.':activeGame==='isaac'?'Bars = full-record completion; “?” = not certified by selected frames. Conflicting completion values are withheld.':'Bars = full-record completion, independent of the excerpt; missing video does not mean an untested task.';
- root.append(el('p','small comparison-note',note),robotBridge(types[activeGame],true));
+ root.append(el('p','small comparison-note',note),robotBridge(activeAbility,true));
  function update(){play.textContent=[...grid.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)?'Ⅱ Pause all':'▶ Replay all · 9s';}
  if(activeGame==='tekken-8'&&task.number===3)grid.classList.add('damage-target');
  play.addEventListener('click',async()=>{const vids=[...grid.querySelectorAll('video')];if(vids.some(v=>!v.paused&&!v.ended)){vids.forEach(v=>v.pause());return;}pauseAll(grid);for(const v of vids)v.currentTime=0;await Promise.allSettled(vids.map(v=>v.play()));update();});
 }
-for(const id of gameOrder){const g=taskLibrary.find(g=>g.id===id),b=el('button','chip game-tab',g.name.replace('The Binding of Isaac: Rebirth','Isaac').replace('Tainted Grail: The Fall of Avalon','Tainted Grail').replace('Outward Definitive Edition','Outward'));b.type='button';b.id=`game-tab-${id}`;b.dataset.game=id;b.setAttribute('role','tab');b.setAttribute('aria-controls','game-panel');b.addEventListener('click',()=>{activeGame=id;activeTask=preferred[id]??g.tasks[0].number;renderGame();});$('#game-tabs').append(b);}renderGame();
+for(const group of abilityGroups){const b=el('button','chip game-tab',group.label);b.type='button';b.id=`ability-tab-${group.id}`;b.dataset.ability=group.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','game-panel');b.addEventListener('click',()=>chooseAbility(group.id));$('#game-tabs').append(b);}renderGame();
 
-
-// Original template gallery markup; selecting a card opens the six-model comparison above.
-for(const id of gameOrder){
- const game=taskLibrary.find(g=>g.id===id),task=game.tasks.find(t=>t.number===(preferred[id]??game.tasks[0].number)),run=task.runs.find(r=>r.clip),clip=comparisonClips[run.record];
- const card=el('button','task-card');card.type='button';card.setAttribute('aria-label',`Compare all six models in ${game.name}`);const thumb=el('span','thumb'),v=el('video');v.poster=clip.poster;v.muted=true;v.playsInline=true;v.loop=true;v.preload='none';v.setAttribute('aria-hidden','true');thumb.append(v);const name=el('span','name');name.append(el('span','',game.name.replace('The Binding of Isaac: Rebirth','Isaac').replace('Tainted Grail: The Fall of Avalon','Tainted Grail').replace('Outward Definitive Edition','Outward')),el('span','len',`${game.tasks.length} task${game.tasks.length>1?'s':''}`));card.append(thumb,name);card.addEventListener('click',()=>{activeGame=id;activeTask=preferred[id]??game.tasks[0].number;renderGame();$('#game-panel').scrollIntoView({behavior:'smooth',block:'start'});});
- card.addEventListener('pointerenter',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(!v.getAttribute('src'))v.src=clip.clip;v.play().catch(()=>{});});card.addEventListener('pointerleave',()=>v.pause());$('#game-gallery').append(card);
+// The original template gallery now names abilities; games are case choices within each ability.
+for(const group of abilityGroups){
+ const cases=abilityTasks.filter(x=>x.ability===group.id),chosen=cases.find(x=>x.key===group.preferred)??cases[0];
+ const card=el('button','task-card');card.type='button';card.setAttribute('aria-label',`Explore ${group.label}`);const thumb=el('span','thumb');let preview=null;
+ if(chosen){const run=chosen.task.runs.find(r=>r.clip),clip=comparisonClips[run.record],v=el('video');v.poster=clip.poster;v.muted=true;v.playsInline=true;v.loop=true;v.preload='none';v.setAttribute('aria-hidden','true');thumb.append(v);preview={v,clip};}
+ else{const img=el('img');img.src='assets/studies/d2-matched.svg';img.alt='Matched seven-game memory results';thumb.append(img);}
+ const name=el('span','name');name.append(el('span','',group.label),el('span','len',cases.length?`${cases.length} case${cases.length>1?'s':''}`:'D2 results'));card.append(thumb,name);card.addEventListener('click',()=>{chooseAbility(group.id);$('#game-panel').scrollIntoView({behavior:'smooth',block:'start'});});
+ if(preview){card.addEventListener('pointerenter',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const {v,clip}=preview;if(!v.getAttribute('src'))v.src=clip.clip;v.play().catch(()=>{});});card.addEventListener('pointerleave',()=>preview.v.pause());}$('#game-gallery').append(card);
 }
 
 // Faithful HTML transcription of the paper's full capability table.

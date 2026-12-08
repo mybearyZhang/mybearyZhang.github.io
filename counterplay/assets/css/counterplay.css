@@ -87,3 +87,7 @@
 
 #game-gallery{margin-top:36px}#game-gallery .thumb video{object-fit:contain}
 #robot-tabs{flex-wrap:wrap}.cp-table-toolbar{flex-wrap:wrap}.cp-table-toolbar label{white-space:normal}
+
+/* User-requested content refinements: compact author names and ability-first browsing. */
+.authors{font-size:14px;gap:8px 20px}.authors sup{font-size:.62em}#game-gallery .thumb img{width:100%;height:100%;object-fit:contain}#game-panel>.cp-plot{max-width:780px;margin:auto}.comparison-head p+p{margin-top:8px}
+@media(max-width:600px){.authors{font-size:13px}}
