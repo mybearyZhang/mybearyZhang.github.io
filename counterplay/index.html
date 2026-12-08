@@ -1,29 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="From robot demands to controlled game interventions: timing, memory, physical adaptation and feedback across 108 games and 615 tasks.">
-<meta property="og:title" content="Who Stole My Gravity? · CounterPlay">
-<meta property="og:description" content="Watch frontier models play under changed rules across 108 games and 615 tasks.">
-<meta property="og:image" content="https://mybearyzhang.github.io/counterplay/assets/gravity-light.jpg">
-<title>Who Stole My Gravity? · CounterPlay</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142621'/%3E%3Cpath d='M17 45L46 17M31 17h15v15' fill='none' stroke='%23e4faaf' stroke-width='5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="pixel.css?v=20261208e">
-<script src="tasks.js?v=20261208d" defer></script><script src="stories.js?v=20261208d" defer></script><script src="comparison-evidence.js?v=20261208d" defer></script><script src="comparison-clips.js?v=20261208d" defer></script><script src="metric-data.js?v=20261208d" defer></script><script src="profile-data.js?v=20261208d" defer></script><script src="site.js?v=20261208d" defer></script></head>
-<body><a class="skip" href="#comparison">Skip to comparisons</a>
-<header class="hero wrap" id="top"><h1>Who Stole My Gravity?</h1><p class="subtitle">Probing Frontier Models Beyond Conventional Play</p><div class="byline" aria-label="Authors">
-<p>Mingyu Zhang<sup>1,2,*</sup>, Yan Li<sup>1,*</sup>, Yanjie Chen<sup>1</sup>, Siyuan Chen<sup>1,◇</sup>, Tianxi Tan<sup>1,2</sup>, Yuxiang Wu<sup>1</sup>, Mohan Chen<sup>1</sup>, Tianhao Cai<sup>1,◇</sup>, Bowen Ma<sup>1</sup>, Youbin He<sup>1,◇</sup>, Kexuan Zhou<sup>1,◇</sup>, Jiaxin Li<sup>1,2</sup>, Cewu Lu<sup>1,2</sup>, Yong-Lu Li<sup>1,2,†</sup></p>
-<p class="affiliations"><span><sup>1</sup> Shanghai Jiao Tong University</span> <span><sup>2</sup> Shanghai Innovation Institute</span></p>
-<p class="credits">* Equal contribution · † Corresponding author · ◇ Work completed during an internship at Shanghai Jiao Tong University</p>
-</div><nav class="hero-links"><a href="#comparison">Compare models</a><span>·</span><a href="#main-results">Results</a><span>·</span><a href="#diagnostics">Four diagnostics</a></nav>
-<div class="intro narrow"><h2>Same goal. Changed world.</h2><p>Robots must act in time, remember, adapt and recover. A benchmark score alone can leave familiar strategy reuse and adaptation hard to distinguish.</p><p><strong>CounterPlay makes games an editable testbed:</strong> change physics, timing, goals or constraints, then measure the response.</p></div>
-<div class="hero-pair"><figure><img src="assets/evidence/robot-reaction.webp" alt="Robot task design: a swinging target"><figcaption>Robot: catch within the grasp window</figcaption></figure><div><span>Shared demand</span><strong>Act in time</strong><b>↔</b></div><figure><img src="assets/evidence/reczz28ZQ8f4YCvZ.webp" alt="TEKKEN TIME UP frame"><figcaption>Game: meet the target before time runs out</figcaption></figure></div><p class="small center">108 games · 615 tasks · 6 models · Robot panels show task designs.</p></header>
-<nav class="contents narrow" aria-label="Contents"><a href="#comparison"><span>1</span> Same game, six models</a><a href="#main-results"><span>2</span> The capability profile</a><a href="#diagnostics"><span>3</span> Four limits, four robot demands</a><a href="#supplementary"><span>4</span> Beyond gameplay</a></nav>
-<main><section class="section wrap" id="comparison"><h2 class="ph"><span>1</span> Same game. Six models. Visible differences.</h2><p class="narrow">Choose a game. Compare six excerpts and the result beneath each one.</p><div id="game-tabs" class="game-tabs" role="tablist" aria-label="Choose a game"></div><div id="game-panel" role="tabpanel"></div><details class="source-details"><summary>What do the clips and bars measure?</summary><p>Each playable preview contains 6 seconds at original speed and a 3-second final hold. Runs and source clocks are independent. TEKKEN 0.5× damage values come from endpoint HUDs; “≥50%” is a lower bound. Other completion bars reproduce full-record completion, not progress during the excerpt. Disputed values are withheld. Reaction latency has not been measured.</p><a href="assets/comparisons/provenance.json" target="_blank">Clip provenance</a> · <a href="comparison-metrics.json" target="_blank">Metric sources</a></details></section>
-<section class="section wrap" id="main-results"><h2 class="ph"><span>2</span> Local competence leaves adaptation gaps.</h2><p class="narrow">GPT leads overall. The best physical-adaptation and rapid-reaction scores remain <strong>37.2</strong> and <strong>19.7</strong>.</p><div class="results-tabs" role="tablist" aria-label="Results view"><button role="tab" id="view-table" aria-controls="table-panel" aria-selected="true">Main table</button><button role="tab" id="view-radar" aria-controls="radar-panel" aria-selected="false" tabindex="-1">Paper radar</button></div><div id="table-panel" role="tabpanel" aria-labelledby="view-table"><div class="table-toolbar"><span>Paper values · score 0–100</span><label><input type="checkbox" id="show-subs" checked> Sub-capabilities</label><a href="assets/capability-profile.png" target="_blank">Original table ↗</a></div><div id="main-table-wrap" class="main-table-wrap"></div><div id="table-inspect" class="table-inspect" aria-live="polite"></div><p class="small">Hover or focus a cell to compare its row. Gold = row maximum. Valid counts differ; memory rankings depend on coverage.</p></div><div id="radar-panel" role="tabpanel" aria-labelledby="view-radar" hidden><figure class="radar"><img src="assets/studies/radar.webp" alt="Original paper radar for six models and eight capabilities" loading="lazy"><figcaption><a href="assets/studies/radar.pdf" target="_blank">Original paper radar ↗</a></figcaption></figure></div></section>
-<section class="section wrap" id="diagnostics"><h2 class="ph"><span>3</span> What limits the agent?<br>What should a robot test next?</h2><p class="narrow">Select a demand to see the intervention, finding and corresponding robot test.</p><div class="diagnostics-ui"><div id="diagnostic-cards" class="diagnostic-cards" role="tablist" aria-label="Diagnostic experiments" aria-orientation="vertical"></div><div id="diagnostic-panel" role="tabpanel"></div></div></section>
-<section class="section wrap" id="supplementary"><h2 class="ph"><span>4</span> What else must the loop get right?</h2><div class="extra-tabs" role="tablist" aria-label="Additional studies"><button role="tab" aria-selected="true" aria-controls="extra-panel" id="extra-tab-generation">Build the world</button><button role="tab" aria-selected="false" aria-controls="extra-panel" id="extra-tab-execution" tabindex="-1">Execute in time</button><button role="tab" aria-selected="false" aria-controls="extra-panel" id="extra-tab-visual" tabindex="-1">Choose evidence</button></div><div id="extra-panel" role="tabpanel" aria-labelledby="extra-tab-generation"></div></section>
-<section class="section wrap" id="robot-takeaway"><h2 class="ph"><span>5</span> Back to the robot: keep the goal, change the conditions.</h2><div class="robot-ending"><figure><img src="assets/evidence/robot-reaction.webp" alt="Swing-speed robot task design" loading="lazy"><figcaption>Timing<br><span>Vary target speed</span></figcaption></figure><figure><img src="assets/evidence/robot-memory.webp" alt="Covered-cue robot task design" loading="lazy"><figcaption>Memory<br><span>Add interference</span></figcaption></figure><figure><img src="assets/evidence/robot-physics.webp" alt="Ramp robot task design" loading="lazy"><figcaption>Physics<br><span>Change the dynamics</span></figcaption></figure><figure><img src="assets/evidence/robot-constraints.webp" alt="Robot planning setup for proposed repeat trials" loading="lazy"><figcaption>Revision<br><span>Reset and compare feedback</span></figcaption></figure></div><p class="narrow">Measure whether the agent recovers within its action and retry budget. Robot rankings and intervention gains require independent physical validation.</p></section>
-<section class="section narrow" id="paper"><details class="source-details" id="benchmark"><summary>Evaluation protocol</summary><p>Agents use player-visible frames and declared controls. Games continue during inference. Adapters support repeatable starts, selected interventions and independent scoring.</p><img src="assets/benchmark-protocol.png" alt="Benchmark protocol" loading="lazy"></details><p class="small">Who Stole My Gravity? · Probing Frontier Models Beyond Conventional Play<br>arXiv link pending</p></section></main><footer class="wrap"><a href="#top">CounterPlay ↑</a><span>Shanghai Jiao Tong University · Shanghai Innovation Institute</span></footer>
-<dialog id="media-dialog"><div class="dialog-head"><h3 id="dialog-title"></h3><button id="close-dialog" aria-label="Close video">×</button></div><div id="dialog-media"></div><p id="dialog-description"></p></dialog><div id="cell-tooltip" role="tooltip" hidden></div></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Stole My Gravity? · CounterPlay</title>
+  <meta name="description" content="Controlled game interventions probe timing, memory, physical adaptation and feedback across 108 games and 615 tasks.">
+  <link rel="canonical" href="https://mybearyzhang.github.io/counterplay/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mybearyzhang.github.io/counterplay/">
+  <meta property="og:title" content="CounterPlay">
+  <meta property="og:description" content="Probing Frontier Models Beyond Conventional Play.">
+  <meta property="og:image" content="https://mybearyzhang.github.io/counterplay/assets/evidence/rapid-gpt.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/counterplay-wordmark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=template-1">
+  <link rel="stylesheet" href="assets/css/counterplay.css?v=template-1">
+</head>
+<body>
+
+<!-- Contents, fixed on the left on wide screens (filled from the section headings) -->
+<nav class="rail" id="rail" aria-label="On this page"></nav>
+
+<main>
+
+  <!-- Title -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1 class="title">
+        <img class="wordmark" src="assets/img/counterplay-wordmark.svg" alt="CounterPlay" width="1074" height="120">
+        <span class="subtitle">Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play</span>
+      </h1>
+      <p class="authors" id="authors"><span class="author"><span class="nm">Mingyu Zhang</span><sup>1,2,*</sup></span><span class="author"><span class="nm">Yan Li</span><sup>1,*</sup></span><span class="author"><span class="nm">Yanjie Chen</span><sup>1</sup></span><span class="author"><span class="nm">Siyuan Chen</span><sup>1,◇</sup></span><span class="author"><span class="nm">Tianxi Tan</span><sup>1,2</sup></span><span class="author"><span class="nm">Yuxiang Wu</span><sup>1</sup></span><span class="author"><span class="nm">Mohan Chen</span><sup>1</sup></span><span class="author"><span class="nm">Tianhao Cai</span><sup>1,◇</sup></span><span class="author"><span class="nm">Bowen Ma</span><sup>1</sup></span><span class="author"><span class="nm">Youbin He</span><sup>1,◇</sup></span><span class="author"><span class="nm">Kexuan Zhou</span><sup>1,◇</sup></span><span class="author"><span class="nm">Jiaxin Li</span><sup>1,2</sup></span><span class="author"><span class="nm">Cewu Lu</span><sup>1,2</sup></span><span class="author"><span class="nm">Yong-Lu Li</span><sup>1,2,†</sup></span></p>
+      <p class="affils" id="affils"><span class="aff"><sup>1</sup>Shanghai Jiao Tong University</span><span class="aff"><sup>2</sup>Shanghai Innovation Institute</span><span class="aff equal">* Equal contribution · † Corresponding author · ◇ Work completed during an internship at Shanghai Jiao Tong University</span></p>
+      <p class="links" id="hero-links"><a href="#tasks">Model comparison</a><span class="dot">·</span><a href="#generate">Main results</a><span class="dot">·</span><a href="#behaviors">Four diagnostics</a></p>
+      <div class="try" id="try"><p class="try-head">Same goal. Changed world.</p><p class="try-text">108 games. 615 tasks. Six models.<br>Change the conditions; test whether agents adapt.</p><p class="try-links"><a href="#tasks">Compare six models</a><a href="#behaviors">Connect game probes to robot demands</a></p></div>
+    </div>
+  </section>
+
+  <!-- Teaser and the one-paragraph summary -->
+  <section class="intro" id="overview">
+    <div class="wrap">
+      <div class="player-host teaser" id="teaser"></div>
+      <div class="text">
+        <p id="overview-text">Robots must act in time, retain earlier information and recover when familiar actions fail. Existing scores can leave strategy reuse and adaptation hard to distinguish. <b>CounterPlay turns instrumented games into a testbed</b> by changing physics, timing, goals and constraints.</p>
+        <p class="struck-line"><b>Keep the goal.</b> Change a condition. Measure the response.</p>
+        <details class="abstract">
+          <summary>Protocol and scope</summary>
+          <div id="abstract"><p>Agents receive player-visible observations and declared controls. Adapters support repeatable starts and independent scoring. Game findings motivate robot task designs; physical transfer is not measured here.</p></div>
+        </details>
+      </div>
+      <!-- Contents, in the page on narrower screens -->
+      <div class="contents text" id="contents">
+        <h2>Contents</h2>
+        <ol id="contents-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 Real-world tasks -->
+  <section class="section" id="tasks" data-nav>
+    <div class="wrap">
+      <h2 class="ph"><span class="n">1</span><span class="ln">The same game, six models,</span> <span class="ln">different outcomes</span></h2>
+      <div class="text"><p id="tasks-text">Choose a game. Each model has a nine-second preview and a result bar. Videos show independent runs; the bars identify what differs.</p></div>
+      <div class="chips" id="game-tabs" role="tablist" aria-label="Choose a game"></div>
+      <div id="game-panel" role="tabpanel"></div><div class="gallery" id="game-gallery" aria-label="Game recording gallery"></div><details class="abstract"><summary>Video and metric sources</summary><p>Each preview shows six seconds at original speed and a three-second final hold. TEKKEN damage comes from the selected HUD frame; ≥50% is a lower bound. Other bars show recorded episode completion. Conflicting scores are withheld; response latency is not measured.</p><p><a href="assets/comparisons/provenance.json" target="_blank">Video sources</a> · <a href="comparison-metrics.json" target="_blank">Metric sources</a></p></details>
+    </div>
+  </section>
+
+  <!-- 2 How a policy is generated: the teaser's shot from the demonstrations to the written code, without sound -->
+  <section class="section" id="generate" data-nav>
+    <div class="wrap">
+      <h2 class="ph"><span class="n">2</span>Strong local competence, weak adaptation and timing</h2>
+      <div class="text"><p>GPT leads overall. Best physical-adaptation and rapid-reaction scores remain <b>37.2</b> and <b>19.7</b>.</p></div><div class="tabs" role="tablist" aria-label="Results view"><button class="on" role="tab" id="view-table" aria-controls="table-panel" aria-selected="true">Main table</button><button role="tab" id="view-radar" aria-controls="radar-panel" aria-selected="false">Paper radar</button></div><div id="table-panel" role="tabpanel"><div class="cp-table-toolbar"><label><input type="checkbox" id="show-subs" checked> Sub-capabilities</label><a href="assets/capability-profile.png" target="_blank">Original paper table</a></div><div id="main-table-wrap" class="main-table-wrap"></div><div id="table-inspect" class="table-inspect" aria-live="polite"></div><p class="beh-text">Hover a cell to compare models. Scores and coverage follow the paper; gold marks each row's best.</p></div><div id="radar-panel" role="tabpanel" hidden><img src="assets/studies/radar.webp" alt="Original paper radar" loading="lazy"><p class="beh-text"><a href="assets/studies/radar.pdf" target="_blank">Original radar</a></p></div>
+    </div>
+  </section>
+
+  <!-- 3 Memory, retries, people -->
+  <section class="section" id="behaviors" data-nav>
+    <div class="wrap">
+      <h2 class="ph"><span class="n">3</span><span class="ln">What limits the agent?</span> <span class="ln">What should a robot test next?</span></h2>
+      <div class="text"><p id="behaviors-text">Four game interventions probe timing, memory, physics and feedback. Select one to see the result and corresponding robot test.</p></div>
+      <div class="behaviors" id="behaviors-ui"><div class="beh-list" id="diagnostic-cards" role="tablist" aria-label="Diagnostic experiments"></div><div class="beh-main" id="diagnostic-panel" role="tabpanel"></div></div>
+    </div>
+  </section>
+
+  <!-- 4 How it works: rollouts next to their code -->
+  <section class="section" id="inside" data-nav>
+    <div class="wrap">
+      <h2 class="ph"><span class="n">4</span><span class="ln">Beyond gameplay:</span> <span class="ln">build, execute, select evidence</span></h2>
+      <div class="text"><p id="inside-text">Three additional studies test the environment, control interface and visual evidence.</p></div>
+      <div class="behaviors" id="inside-ui"><div class="beh-list" id="extra-cards" role="tablist" aria-label="Additional studies"></div><div class="beh-main" id="extra-panel" role="tabpanel"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="method" data-nav>
+    <div class="wrap">
+      <h2 class="ph"><span class="n">5</span><span class="ln">Back to the robot:</span> <span class="ln">keep the goal, change the conditions</span></h2>
+      <div class="text"><p>Measure whether the agent recovers within its action and retry budget. Physical transfer requires independent validation.</p></div>
+      <div class="explorer" id="explorer"><div class="tabs" id="robot-tabs" role="tablist" aria-label="Robot task designs"></div><div id="robot-test"></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>CounterPlay · Shanghai Jiao Tong University · Shanghai Innovation Institute</p><p>Website template adapted from <a href="https://jianghanxiao.github.io/pixel-code-policy/">Pixel Code Policy</a>.</p>
+  </div>
+</footer>
+
+<!-- Original template task window, used to enlarge a model recording. -->
+<dialog class="modal" id="media-dialog" aria-labelledby="dialog-title"><div class="modal-inner"><button class="modal-close" id="close-dialog" type="button" aria-label="Close video">&times;</button><div class="modal-player player-host" id="dialog-media"></div><aside class="modal-side"><h3 id="dialog-title"></h3><p id="dialog-description"></p></aside></div></dialog><div id="cell-tooltip" role="tooltip" hidden></div>
+<script src="tasks.js?v=template-1"></script><script src="comparison-evidence.js?v=template-1"></script><script src="comparison-clips.js?v=template-1"></script><script src="metric-data.js?v=template-1"></script><script src="profile-data.js?v=template-1"></script><script src="assets/js/template.js?v=template-1"></script><script src="site.js?v=template-1"></script></body></html>

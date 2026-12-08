@@ -1,0 +1,10 @@
+{
+  "template_url": "https://jianghanxiao.github.io/pixel-code-policy/",
+  "downloaded_date": "2026-12-08",
+  "source_css_sha256": "050e24df29c75ebe44425e97b7ea793c031c9586a6a78e949b401d873dab493a",
+  "copied_css_sha256": "050e24df29c75ebe44425e97b7ea793c031c9586a6a78e949b401d873dab493a",
+  "original_html_structure": "hero / overview / numbered sections / behaviors / explorer / footer / modal",
+  "reused_javascript": "Original createPlayer and nav functions; gameplay label is the sole player adaptation",
+  "template_attribution": "Visible site footer; original source comments retained",
+  "license_metadata": "No repository license metadata was available; no license grant is asserted."
+}
