@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/counterplay-wordmark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css?v=template-1">
-  <link rel="stylesheet" href="assets/css/counterplay.css?v=comparison-two-rows-1">
+  <link rel="stylesheet" href="assets/css/counterplay.css?v=results-1">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
   <section class="section" id="generate" data-nav>
     <div class="wrap">
       <h2 class="ph"><span class="n">1</span><span class="ln">Knowing a local rule</span> <span class="ln">does not guarantee the next action</span></h2>
-      <div class="text"><p>GPT scores <b>86.0</b> on local rules, but <b>36.2</b> on multi-step causal chains. Across models, the best physical-adaptation and rapid-reaction scores are <b>37.2</b> and <b>19.7</b>. Where does the observation–action loop break?</p></div><div class="tabs" role="tablist" aria-label="Results view"><button class="on" role="tab" id="view-table" aria-controls="table-panel" aria-selected="true">Main table</button><button role="tab" id="view-radar" aria-controls="radar-panel" aria-selected="false">Paper radar</button></div><div id="table-panel" role="tabpanel"><div class="cp-table-toolbar"><label><input type="checkbox" id="show-subs" checked> Sub-capabilities</label><a href="assets/capability-profile.png" target="_blank">Original paper table</a></div><div id="main-table-wrap" class="main-table-wrap"></div><div id="table-inspect" class="table-inspect" aria-live="polite"></div><p class="beh-text">Hover a cell to compare models. Scores and coverage follow the paper; gold marks each row's best.</p></div><div id="radar-panel" role="tabpanel" hidden><img src="assets/studies/radar.webp" alt="Original paper radar" loading="lazy"><p class="beh-text"><a href="assets/studies/radar.pdf" target="_blank">Original radar</a></p></div>
+      <div class="text"><p>GPT scores <b>86.0</b> on local rules, but <b>36.2</b> on multi-step causal chains. Across models, the best physical-adaptation and rapid-reaction scores are <b>37.2</b> and <b>19.7</b>. Where does the observation–action loop break?</p></div><div class="tabs" role="tablist" aria-label="Results view"><button class="on" role="tab" id="view-table" aria-controls="table-panel" aria-selected="true">Main table</button><button role="tab" id="view-radar" aria-controls="radar-panel" aria-selected="false">Paper radar</button></div><div id="table-panel" role="tabpanel"><div class="cp-table-toolbar"><label><input type="checkbox" id="show-subs" checked> Sub-capabilities</label><a href="assets/capability-profile.png" target="_blank">Original paper table</a></div><div id="main-table-wrap" class="main-table-wrap"></div><div id="table-inspect" class="table-inspect" aria-live="polite"></div><p class="beh-text">Hover a number for a representative video; move away to hide it. Missing recordings are marked pending. Scores and coverage follow the paper; gold marks each row's best.</p></div><div id="radar-panel" role="tabpanel" hidden><div id="radar-chart" aria-label="Interactive paper radar"></div><p class="beh-text">Toggle models above. Hover or focus an axis or point to read scores and coverage.</p><p class="beh-text"><a href="assets/studies/radar.pdf" target="_blank">Original radar</a></p></div>
     </div>
   </section>
 
@@ -113,4 +113,4 @@
 
 <!-- Original template task window, used to enlarge a model recording. -->
 <dialog class="modal" id="media-dialog" aria-labelledby="dialog-title"><div class="modal-inner"><button class="modal-close" id="close-dialog" type="button" aria-label="Close video">&times;</button><div class="modal-player player-host" id="dialog-media"></div><aside class="modal-side"><h3 id="dialog-title"></h3><p id="dialog-description"></p></aside></div></dialog><div id="cell-tooltip" role="tooltip" hidden></div>
-<script src="tasks.js?v=template-1"></script><script src="comparison-evidence.js?v=template-1"></script><script src="comparison-clips.js?v=template-1"></script><script src="metric-data.js?v=template-1"></script><script src="profile-data.js?v=template-1"></script><script src="assets/js/template.js?v=template-1"></script><script src="site.js?v=robot-story-1"></script></body></html>
+<script src="tasks.js?v=template-1"></script><script src="comparison-evidence.js?v=template-1"></script><script src="comparison-clips.js?v=template-1"></script><script src="metric-data.js?v=template-1"></script><script src="profile-data.js?v=template-1"></script><script src="assets/js/template.js?v=template-1"></script><script src="table-media-data.js?v=results-1"></script><script src="results-ui.js?v=results-1"></script><script src="site.js?v=results-1"></script></body></html>

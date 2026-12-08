@@ -1,0 +1,1090 @@
+{
+  "source": "supplementary_data/task_scores_615.csv joined on 模型记录 ID",
+  "policy": "Only the exact model and paper category; sub-capability rows require an exact sub-capability match. No cross-model or parent-category fallbacks. Aggregate scores remain separate from representative clips.",
+  "clips": 60,
+  "cells": 180,
+  "cells_with_video": 71,
+  "cells_pending": 109,
+  "coverage": [
+    {
+      "capability": "Instruction Following",
+      "row": "Instruction Following",
+      "model": 0,
+      "record": "reczz28Wj51unlfU"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Instruction Following",
+      "model": 1,
+      "record": "reczz28Wj52sq5ZZ"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Instruction Following",
+      "model": 2,
+      "record": "reczz28Wj53T7I6T"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Instruction Following",
+      "model": 3,
+      "record": "reczz28Wj54NDx0u"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Instruction Following",
+      "model": 4,
+      "record": "reczz28ZQ8f4WHMT"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Instruction Following",
+      "model": 5,
+      "record": "reczz28ZQ8f4WKbc"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Counterintuitive Goals",
+      "model": 0,
+      "record": "reczz28YbC29yBcL"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Counterintuitive Goals",
+      "model": 1,
+      "record": "reczz28YbC29wCvf"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Counterintuitive Goals",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Counterintuitive Goals",
+      "model": 3,
+      "record": "reczz28YbC29wxvg"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Counterintuitive Goals",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Counterintuitive Goals",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Process Constraints",
+      "model": 0,
+      "record": "reczz28Wj51unlfU"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Process Constraints",
+      "model": 1,
+      "record": "reczz28Wj52sq5ZZ"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Process Constraints",
+      "model": 2,
+      "record": "reczz28Wj53T7I6T"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Process Constraints",
+      "model": 3,
+      "record": "reczz28Wj54NDx0u"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Process Constraints",
+      "model": 4,
+      "record": "reczz28ZQ8f4WHMT"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Process Constraints",
+      "model": 5,
+      "record": "reczz28ZQ8f4WKbc"
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Step Ordering",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Step Ordering",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Step Ordering",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Step Ordering",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Step Ordering",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Step Ordering",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Quantity & Object Binding",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Quantity & Object Binding",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Quantity & Object Binding",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Quantity & Object Binding",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Quantity & Object Binding",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Instruction Following",
+      "row": "Quantity & Object Binding",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "World Modeling",
+      "model": 0,
+      "record": "reczz28XeXkTFsTK"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "World Modeling",
+      "model": 1,
+      "record": "reczz28XeXkTFvey"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "World Modeling",
+      "model": 2,
+      "record": "reczz28XeXkTEXGB"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "World Modeling",
+      "model": 3,
+      "record": "reczz28XeXkTEk5n"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "World Modeling",
+      "model": 4,
+      "record": "reczz28aAmquZteh"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "World Modeling",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Object Affordances",
+      "model": 0,
+      "record": "reczz28XeXkTFsTK"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Object Affordances",
+      "model": 1,
+      "record": "reczz28XeXkTFvey"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Object Affordances",
+      "model": 2,
+      "record": "reczz28XeXkTEXGB"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Object Affordances",
+      "model": 3,
+      "record": "reczz28XeXkTEk5n"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Object Affordances",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Object Affordances",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Action Effects & Local Rules",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Action Effects & Local Rules",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Action Effects & Local Rules",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Action Effects & Local Rules",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Action Effects & Local Rules",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Action Effects & Local Rules",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Resource & Structural Dependencies",
+      "model": 0,
+      "record": "reczz28XeXkTEUU6"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Resource & Structural Dependencies",
+      "model": 1,
+      "record": "reczz28XeXkTHRwR"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Resource & Structural Dependencies",
+      "model": 2,
+      "record": "reczz28XeXkTHSlb"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Resource & Structural Dependencies",
+      "model": 3,
+      "record": "reczz28XeXkTHmZL"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Resource & Structural Dependencies",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Resource & Structural Dependencies",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Multi-Step Causal Chains",
+      "model": 0,
+      "record": "reczz28aAmqubcMW"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Multi-Step Causal Chains",
+      "model": 1,
+      "record": "reczz28aAmqub8mS"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Multi-Step Causal Chains",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Multi-Step Causal Chains",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Multi-Step Causal Chains",
+      "model": 4,
+      "record": "reczz28aAmquZteh"
+    },
+    {
+      "capability": "World Modeling",
+      "row": "Multi-Step Causal Chains",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Spatial Reasoning",
+      "model": 0,
+      "record": "reczz28WGEdNK5PF"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Spatial Reasoning",
+      "model": 1,
+      "record": "reczz28WGEecUFNl"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Spatial Reasoning",
+      "model": 2,
+      "record": "reczz28WKA9A49po"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Spatial Reasoning",
+      "model": 3,
+      "record": "reczz28WGEfnBU8B"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Spatial Reasoning",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Spatial Reasoning",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Target Localization",
+      "model": 0,
+      "record": "reczz28WGEdNK5PF"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Target Localization",
+      "model": 1,
+      "record": "reczz28WGEecUFNl"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Target Localization",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Target Localization",
+      "model": 3,
+      "record": "reczz28WGEfnBU8B"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Target Localization",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Target Localization",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Cross-Area Navigation",
+      "model": 0,
+      "record": "reczz28WKA74qHH4"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Cross-Area Navigation",
+      "model": 1,
+      "record": "reczz28WKA8YoP6l"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Cross-Area Navigation",
+      "model": 2,
+      "record": "reczz28WKA9A49po"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Cross-Area Navigation",
+      "model": 3,
+      "record": "reczz28WKABHRpN1"
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Cross-Area Navigation",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Cross-Area Navigation",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Coverage & Path Planning",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Coverage & Path Planning",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Coverage & Path Planning",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Coverage & Path Planning",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Coverage & Path Planning",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Spatial Reasoning",
+      "row": "Coverage & Path Planning",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Fine Motor Control",
+      "model": 0,
+      "record": "reczz28WigyX6yFR"
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Fine Motor Control",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Fine Motor Control",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Fine Motor Control",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Fine Motor Control",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Fine Motor Control",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Multi-Input & Vehicle Control",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Multi-Input & Vehicle Control",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Multi-Input & Vehicle Control",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Multi-Input & Vehicle Control",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Multi-Input & Vehicle Control",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Multi-Input & Vehicle Control",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Movement & Landing Control",
+      "model": 0,
+      "record": "reczz28WigyX6yFR"
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Movement & Landing Control",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Movement & Landing Control",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Movement & Landing Control",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Movement & Landing Control",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Movement & Landing Control",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Aiming Precision",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Aiming Precision",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Aiming Precision",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Aiming Precision",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Aiming Precision",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Fine Motor Control",
+      "row": "Aiming Precision",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Rapid Reaction",
+      "model": 0,
+      "record": "reczz28ZQ8f4VvBl"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Rapid Reaction",
+      "model": 1,
+      "record": "reczz28ZQ8f4YCvZ"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Rapid Reaction",
+      "model": 2,
+      "record": "reczz28ZQ8f4YBzR"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Rapid Reaction",
+      "model": 3,
+      "record": "reczz28ZQ8f4WG1n"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Rapid Reaction",
+      "model": 4,
+      "record": "reczz28aAmquaDVL"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Rapid Reaction",
+      "model": 5,
+      "record": "reczz28aAmqucqaD"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Action Timing",
+      "model": 0,
+      "record": "reczz28XWMenKckK"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Action Timing",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Action Timing",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Action Timing",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Action Timing",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Action Timing",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Time-Critical Combat",
+      "model": 0,
+      "record": "reczz28ZQ8f4VvBl"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Time-Critical Combat",
+      "model": 1,
+      "record": "reczz28ZQ8f4YCvZ"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Time-Critical Combat",
+      "model": 2,
+      "record": "reczz28ZQ8f4YBzR"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Time-Critical Combat",
+      "model": 3,
+      "record": "reczz28ZQ8f4WG1n"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Time-Critical Combat",
+      "model": 4,
+      "record": "reczz28aAmquaDVL"
+    },
+    {
+      "capability": "Rapid Reaction",
+      "row": "Time-Critical Combat",
+      "model": 5,
+      "record": "reczz28aAmqucqaD"
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Long-Term Memory",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Long-Term Memory",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Long-Term Memory",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Long-Term Memory",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Long-Term Memory",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Long-Term Memory",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Visuospatial Memory",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Visuospatial Memory",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Visuospatial Memory",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Visuospatial Memory",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Visuospatial Memory",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Visuospatial Memory",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Structured & Sequence Memory",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Structured & Sequence Memory",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Structured & Sequence Memory",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Structured & Sequence Memory",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Structured & Sequence Memory",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Long-Term Memory",
+      "row": "Structured & Sequence Memory",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Counterfactual Adaptation",
+      "model": 0,
+      "record": "reczz28WihFTAOh3"
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Counterfactual Adaptation",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Counterfactual Adaptation",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Counterfactual Adaptation",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Counterfactual Adaptation",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Counterfactual Adaptation",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Gravity",
+      "model": 0,
+      "record": "reczz28WihFTAOh3"
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Gravity",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Gravity",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Gravity",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Gravity",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Gravity",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Thrust & Damping",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Thrust & Damping",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Thrust & Damping",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Thrust & Damping",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Thrust & Damping",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Thrust & Damping",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Friction & Steering",
+      "model": 0,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Friction & Steering",
+      "model": 1,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Friction & Steering",
+      "model": 2,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Friction & Steering",
+      "model": 3,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Friction & Steering",
+      "model": 4,
+      "record": null
+    },
+    {
+      "capability": "Counterfactual Adaptation",
+      "row": "Changed Friction & Steering",
+      "model": 5,
+      "record": null
+    },
+    {
+      "capability": "Feedback-based Revision",
+      "row": "Feedback-based Revision",
+      "model": 0,
+      "record": "reczz28YPBbrtYzz"
+    },
+    {
+      "capability": "Feedback-based Revision",
+      "row": "Feedback-based Revision",
+      "model": 1,
+      "record": "reczz28YPPGadfmW"
+    },
+    {
+      "capability": "Feedback-based Revision",
+      "row": "Feedback-based Revision",
+      "model": 2,
+      "record": "reczz28YPBbruXBn"
+    },
+    {
+      "capability": "Feedback-based Revision",
+      "row": "Feedback-based Revision",
+      "model": 3,
+      "record": "reczz28YPY5Gail2"
+    },
+    {
+      "capability": "Feedback-based Revision",
+      "row": "Feedback-based Revision",
+      "model": 4,
+      "record": "reczz28ZarfnKL7k"
+    },
+    {
+      "capability": "Feedback-based Revision",
+      "row": "Feedback-based Revision",
+      "model": 5,
+      "record": "reczz28ZarfnJ5MT"
+    },
+    {
+      "capability": "Overall",
+      "row": "Overall",
+      "model": 0,
+      "record": "reczz28ZQ8f4VvBl"
+    },
+    {
+      "capability": "Overall",
+      "row": "Overall",
+      "model": 1,
+      "record": "reczz28ZQ8f4YCvZ"
+    },
+    {
+      "capability": "Overall",
+      "row": "Overall",
+      "model": 2,
+      "record": "reczz28ZQ8f4YBzR"
+    },
+    {
+      "capability": "Overall",
+      "row": "Overall",
+      "model": 3,
+      "record": "reczz28ZQ8f4WG1n"
+    },
+    {
+      "capability": "Overall",
+      "row": "Overall",
+      "model": 4,
+      "record": "reczz28aAmquaDVL"
+    },
+    {
+      "capability": "Overall",
+      "row": "Overall",
+      "model": 5,
+      "record": "reczz28aAmqucqaD"
+    }
+  ]
+}
