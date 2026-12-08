@@ -91,3 +91,10 @@
 /* User-requested content refinements: compact author names and ability-first browsing. */
 .authors{font-size:14px;gap:8px 20px}.authors sup{font-size:.62em}#game-gallery .thumb img{width:100%;height:100%;object-fit:contain}#game-panel>.cp-plot{max-width:780px;margin:auto}.comparison-head p+p{margin-top:8px}
 @media(max-width:600px){.authors{font-size:13px}}
+
+/* Robot story uses the original template gallery, behavior cards and typography. */
+.cp-robot-map{margin:28px 0}.cp-robot-map a{text-decoration:none}.cp-robot-map .thumb img{width:100%;height:100%;object-fit:cover}.cp-robot-map .name{display:block}.cp-robot-map p{margin-top:4px}.template-hero-evidence figure:last-child img{object-fit:contain}.template-hero-evidence .player-host{aspect-ratio:16/10;display:flex;align-items:center}.template-hero-evidence .player-host .player{width:100%}.template-hero-evidence figure>img{aspect-ratio:16/10;object-fit:cover}.cp-evidence .abstract{margin-top:20px}#diagnostic-panel>.abstract,#extra-panel>.abstract{margin-top:20px}
+@media(max-width:600px){.template-hero-evidence{grid-template-columns:1fr}.cp-robot-map p{font-size:16px}}
+
+@media(min-width:601px) and (max-width:1100px){.cp-robot-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.template-hero-evidence figure>img{height:auto}
