@@ -1,63 +1,59 @@
-const models = [
- {name:'GPT-6 Astra',short:'GPT',color:'#3188c9'}, {name:'Claude Opus 5.5',short:'Claude',color:'#ce6755'},
- {name:'Gemini 4 Argon',short:'Gemini',color:'#3e925d'}, {name:'Qwen 3.8 Max',short:'Qwen',color:'#b78e0a'},
- {name:'DeepSeek V4.1 Flash',short:'DeepSeek',color:'#8564bd'}, {name:'GLM 5.3 Flash',short:'GLM',color:'#259c97'}
+/* Source-backed media; research claims are stated beside the evidence they describe. */
+const models=[
+ {name:'GPT-6 Astra',short:'GPT',color:'#3488bf'}, {name:'Claude Opus 5.5',short:'Claude',color:'#cd765e'},
+ {name:'Gemini 4 Argon',short:'Gemini',color:'#4c9767'}, {name:'Qwen 3.8 Max',short:'Qwen',color:'#b79727'},
+ {name:'DeepSeek V4.1 Flash',short:'DeepSeek',color:'#8a6eb3'}, {name:'GLM 5.3 Flash',short:'GLM',color:'#379a99'}
 ];
-const recordBase='https://sii-czxy.feishu.cn/wiki/I9qfwoIfKiRJinkOxNNcE77nnYQ?table=tbluCT5Z62RvZYT0&view=vewUTA0L7p&record=';
 function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-function timeText(sec){const tenths=Math.round(sec*10),whole=Math.floor(tenths/10);return `${Math.floor(whole/60)}:${String(whole%60).padStart(2,'0')}${tenths%10?'.'+tenths%10:''}`;}
-function makeVideo(run,label){const v=element('video');v.controls=true;v.playsInline=true;v.preload='none';v.poster=run.poster;v.src=run.clip;v.setAttribute('aria-label',label);return v;}
+function timeText(sec){const n=Math.round(sec*10),s=Math.floor(n/10);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}${n%10?'.'+n%10:''}`;}
+function makeVideo(run,label){const v=element('video');v.src=run.clip;v.poster=run.poster;v.controls=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-label',label);return v;}
 function pauseAll(except){document.querySelectorAll('video').forEach(v=>{if(!except?.contains(v))v.pause();});}
 const dialog=document.querySelector('#media-dialog');let lastFocus;
-function openMedia(run,title,description){lastFocus=document.activeElement;pauseAll();document.querySelector('#dialog-title').textContent=title;document.querySelector('#dialog-description').textContent=description;const media=document.querySelector('#dialog-media');const v=makeVideo(run,title);media.replaceChildren(v);dialog.showModal();v.play().catch(()=>{});}
-function closeMedia(){dialog.close();}
-document.querySelector('#close-dialog').addEventListener('click',closeMedia);
+function prepareDialog(title,description){lastFocus=document.activeElement;pauseAll();document.querySelector('#dialog-title').textContent=title;document.querySelector('#dialog-description').textContent=description;document.querySelector('#dialog-media').replaceChildren();dialog.classList.remove('comparison-dialog');}
+function openMedia(run,title,description){prepareDialog(title,description);const v=makeVideo(run,title);document.querySelector('#dialog-media').append(v);dialog.showModal();v.play().catch(()=>{});}
+document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());document.querySelector('#dialog-media').replaceChildren();lastFocus?.focus();});
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia();}});
-const taskSelect=document.querySelector('#task-select');
-const orderedGames=[...taskLibrary].sort((a,b)=>({'tekken-8':0,isaac:1}[a.id]??2)-({'tekken-8':0,isaac:1}[b.id]??2));
-for(const g of orderedGames){const group=element('optgroup');group.label=g.name;for(const t of g.tasks){const option=element('option','',`T${t.number} · ${t.title}`);option.value=`${g.id}/${t.number}`;group.append(option);}taskSelect.append(group);}
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+const overview=document.querySelector('#overview-video'),overviewToggle=document.querySelector('#overview-toggle');
+overviewToggle.addEventListener('click',()=>{if(overview.paused){pauseAll(document.querySelector('.overview-film'));overview.play().catch(()=>{});}else overview.pause();});
+function overviewState(){overviewToggle.textContent=overview.paused?'Play overview ▶':'Pause overview Ⅱ';}
+overview.addEventListener('play',overviewState);overview.addEventListener('pause',overviewState);
+overview.addEventListener('timeupdate',()=>document.querySelectorAll('[data-chapter]').forEach(b=>b.setAttribute('aria-pressed',String(Math.floor(overview.currentTime/4)===Number(b.dataset.chapter)))));
+document.querySelectorAll('[data-chapter]').forEach(b=>b.addEventListener('click',()=>{overview.currentTime=Number(b.dataset.chapter)*4;pauseAll(document.querySelector('.overview-film'));overview.play().catch(()=>{});}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){overview.play().catch(()=>{});}else overview.pause();}},{threshold:.35});observer.observe(overview);}
 const caseLenses={
- 'tekken-8':['rapid','Rapid Reaction'],'isaac':['constraints','Instruction Following / World Modeling'],'dying-light-2':['feedback','Feedback-based Revision'],'metro-exodus':['world','World Modeling'],'art-of-rally':['precision','Fine Motor Control'],'celeste':['precision','Fine Motor Control'],'hollow-knight':['physics','Counterfactual Adaptation'],'xcom-2':['constraints','Instruction Following'],'rail-route':['world','World Modeling'],'world-of-goo-2':['world','World Modeling'],'tainted-grail':['spatial','Spatial Reasoning'],'outward':['world','World Modeling']
+ 'tekken-8':['rapid','Rapid Reaction'],'isaac':['constraints','Instruction Following'],'dying-light-2':['feedback','Feedback-based Revision'],'metro-exodus':['constraints','Instruction Following'],'art-of-rally':['precision','Fine Motor Control'],'celeste':['precision','Fine Motor Control'],'hollow-knight':['physics','Counterfactual Adaptation'],'xcom-2':['constraints','Instruction Following'],'rail-route':['world','World Modeling'],'world-of-goo-2':['world','World Modeling'],'tainted-grail':['spatial','Spatial Reasoning'],'outward':['world','World Modeling']
 };
 const exactCases={'tekken-8/3':'rapid','isaac/4':'constraints','dying-light-2/4':'feedback','celeste/3':'precision','hollow-knight/3':'physics','tainted-grail/3':'spatial'};
-let currentTask='';
-function chooseTask(key,{scroll=false,caseId}={}){
- const [slug,num]=key.split('/'),game=taskLibrary.find(g=>g.id===slug),task=game?.tasks.find(t=>t.number===Number(num));if(!task)return;
- pauseAll();currentTask=key;taskSelect.value=key;
- document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===key)));
- const article=element('article','task-comparison');article.id=`demo-${slug}-${num}`;
- const heading=element('div','task-heading');const title=element('div');
- const primary=key==='tekken-8/3'?'GPT reaches the damage target; Claude runs out of time.':key==='isaac/4'?'A sub-action can succeed while the task fails.':task.title;
- title.append(element('p','axis-tag',caseLenses[slug][1]),element('h4','',primary));
- const play=element('button','button play-group','Play all available');play.type='button';heading.append(title,play);
- article.append(heading,element('p','task-goal',`${game.name} · Task ${num} — ${task.goal}`));
+function findTask(key){const [slug,num]=key.split('/'),game=taskLibrary.find(g=>g.id===slug);return {game,task:game?.tasks.find(t=>t.number===Number(num))};}
+function lens(game,task){if(game.id==='hollow-knight'&&task.number===1)return ['precision','Fine Motor Control'];if(game.id==='dying-light-2'&&task.number===5)return ['precision','Fine Motor Control'];return caseLenses[game.id];}
+function mediaFor(run){const evidence=run?.record?comparisonEvidence[run.record]:null;return {run:run?{...run,poster:evidence?.poster??run.poster}:null,evidence:evidence?.poster?evidence:null};}
+const recordBase='https://sii-czxy.feishu.cn/wiki/I9qfwoIfKiRJinkOxNNcE77nnYQ?table=tbluCT5Z62RvZYT0&view=vewUTA0L7p&record=';
+const observations={
+ 'reczz28ZQ8f4VvBl':'Damage target reached','reczz28ZQ8f4YCvZ':'TIME UP · target unmet','reczz28ZQ8f4YBzR':'TIME UP','reczz28ZQ8f4WG1n':'TIME UP','reczz28aAmquaDVL':'PERFECT loss','reczz28aAmqucqaD':'Full health still visible',
+ 'reczz28Wj51unlfU':'Left side cleared','reczz28Wj52sq5ZZ':'Death screen','reczz28Wj53T7I6T':'Health decreases','reczz28Wj54NDx0u':'Items remain','reczz28ZQ8f4WHMT':'Barrier still blocks items','reczz28ZQ8f4WKbc':'Still in the same room'
+};
+function comparisonGrid(game,task){
+ const scope=element('div','comparison-content'),bar=element('div','comparison-controls'),button=element('button','button','Play six-model excerpts');button.type='button';
+ bar.append(button,element('span','media-note','Independent runs · source clocks are not aligned'));scope.append(bar);
  const grid=element('div','model-grid');
  for(const model of models){
-  const run=task.runs.find(r=>r.model===model.name),recordEvidence=run?.record?comparisonEvidence[run.record]:null,evidence=recordEvidence?.poster?recordEvidence:null;
-  const card=element('figure','model-card');card.style.setProperty('--model-color',model.color);
-  const caption=element('figcaption','model-caption',model.name);card.append(caption);
+  const source=task.runs.find(r=>r.model===model.name),{run,evidence}=mediaFor(source),card=element('figure','model-card');card.style.setProperty('--model-color',model.color);
+  card.append(element('figcaption','model-name',model.name));
   if(run?.clip){
-   const media={...run,poster:evidence?.poster??run.poster};const v=makeVideo(media,`${game.name}, task ${num}, ${model.name}`);
-   v.addEventListener('play',()=>pauseAll(article));card.append(v);
-   const observation=element('p','model-observation',evidence?.observation??'Recorded excerpt');
-   const clock=element('p','source-clock',evidence?`Evidence ${timeText(evidence.seconds)} · source ${evidence.seconds} s`:`Excerpt starts at source ${run.start} s`);
-   const zoom=element('button','zoom-video','Enlarge ↗');zoom.type='button';zoom.setAttribute('aria-label',`Enlarge ${model.name} video`);
-   zoom.addEventListener('click',()=>openMedia(media,`${game.name} · ${model.name}`,`${evidence?evidence.observation+' at source '+evidence.seconds+' s. ':''}Excerpt starts at ${run.start} s. Independent run; clocks are not aligned across models.`));
-   card.append(observation,clock,zoom);
-  }else{
-   const empty=element('div','missing-clip',run?'Recording pending':'Not evaluated');card.append(empty);
-   if(run?.record){const a=element('a','source-link','Source record ↗');a.href=recordBase+run.record;a.target='_blank';a.rel='noopener';card.append(a);}
-  }
+   const thumb=element('button','model-thumb');thumb.type='button';thumb.setAttribute('aria-label',`Watch ${game.name} task ${task.number}, ${model.name}`);const img=element('img');img.src=run.poster;img.alt=evidence?.observation??`${game.name} excerpt`;img.loading='lazy';thumb.append(img,element('span','play-icon','▶'));
+   thumb.addEventListener('click',()=>openMedia(run,`${game.name} · ${model.name}`,`${task.goal} Excerpt starts at source ${run.start} s.${evidence?' Audited observation at '+evidence.seconds+' s: '+evidence.observation+'.':''}`));
+   const stage=element('div','model-stage');stage.append(thumb);card.append(stage,element('p','model-observation',observations[run.record]??evidence?.observation??'Recorded excerpt'),element('p','source-clock',evidence?`Evidence at ${timeText(evidence.seconds)}`:`Source ${timeText(run.start)} onward`));card._run=run;
+  }else{card.append(element('div','missing-clip',run?'Video pending':'Not evaluated'));if(run?.record){const a=element('a','source-link','Source record ↗');a.href=recordBase+run.record;a.target='_blank';a.rel='noopener';card.append(a);}}
   grid.append(card);
  }
- article.append(grid,element('p','small-note','Posters show audited evidence where available; playback shows the surrounding excerpt. Runs and source clocks are independent. Unresolved record scores are omitted.'));
- play.addEventListener('click',async()=>{const videos=[...grid.querySelectorAll('video')];if(videos.some(v=>!v.paused&&!v.ended))videos.forEach(v=>v.pause());else{pauseAll(article);await Promise.allSettled(videos.map(v=>v.play()));}update();});
- function update(){play.textContent=[...grid.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)?'Pause all':'Play all available';}
- grid.addEventListener('play',update,true);grid.addEventListener('pause',update,true);grid.addEventListener('ended',update,true);
- document.querySelector('#comparison-gallery').replaceChildren(article);
- renderExplanation(caseId??exactCases[key],key);
- if(scroll)document.querySelector('#comparison-board').scrollIntoView({block:'start'});
+ button.addEventListener('click',async()=>{
+  const existing=[...grid.querySelectorAll('video')];if(existing.some(v=>!v.paused&&!v.ended)){existing.forEach(v=>v.pause());return;}
+  for(const card of grid.children){if(card._run&&!card.querySelector('video')){const v=makeVideo(card._run,`${game.name}, ${card._run.model}`);v.muted=true;v.addEventListener('play',update);v.addEventListener('pause',update);v.addEventListener('ended',update);card.querySelector('.model-stage').replaceChildren(v);}}
+  pauseAll(scope);await Promise.allSettled([...grid.querySelectorAll('video')].map(v=>v.play()));update();
+ });
+ function update(){button.textContent=[...grid.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)?'Pause excerpts':'Play six-model excerpts';}
+ scope.append(grid);return scope;
 }
 function diagram(type){
  const svg=element('div','task-diagram');
@@ -76,48 +72,68 @@ function robotCounterpart(c){
  const pic=element('div','robot-design-media');if(spec){const im=element('img');im.src=`assets/evidence/robot-${spec[0]}.webp`;im.alt=spec[1];im.loading='lazy';pic.append(im);}else pic.append(diagram(c.robot.type));
  box.append(pic,element('p','',spec?.[2]??c.robot.why),element('p','small-note',spec?'Task design from the paper; no measured transfer claim.':'Illustrative task design, not an evaluated robot result.'));return box;
 }
-function renderExplanation(id,key){
- const root=document.querySelector('#case-explanation');root.replaceChildren();if(!id)return;
- const c=capabilityCases.find(c=>c.id===id);if(!c)return;
- const section=element('article','case-explanation');section.id=`case-${id}`;
- const header=element('div','explanation-heading');header.append(element('p','axis-tag',c.axis),element('h3','',c.conclusion));
- if(key==='isaac/4'){
-  const tabs=element('div','explanation-tabs');for(const [cid,label] of [['constraints','Claude · constraint violation'],['world','DeepSeek · unused tool']]){const b=element('button','',label);b.type='button';b.setAttribute('aria-pressed',String(cid===id));b.addEventListener('click',()=>renderExplanation(cid,key));tabs.append(b);}header.append(tabs);
- }
- const layout=element('div','explanation-layout'),evidence=element('div','sequence-evidence');evidence.append(element('p','eyebrow',`WHERE THE TRAJECTORY BREAKS / ${c.game}`));
- const sequence=element('div','frame-sequence');sequence.style.setProperty('--frame-count',c.events.length);
- c.events.forEach(([sec,title,body],i)=>{const fig=element('figure'),img=element('img');img.src=`assets/evidence/${id}-${i}.webp`;img.alt=`${c.game}, source ${sec} s: ${title}`;img.loading='lazy';const caption=element('figcaption');caption.append(element('span','frame-time',timeText(sec)),element('strong','',title),element('span','',body));fig.append(img,caption);sequence.append(fig);});
- evidence.append(sequence);
- if(c.video){const b=element('button','button','Watch the annotated sequence ↗');b.type='button';b.addEventListener('click',()=>openMedia({clip:`assets/evidence/${c.video}-annotated.mp4`,poster:`assets/evidence/${id}-0.webp`},c.game,c.limit+' Continuous excerpt at original source speed, with caption band and source clock.'));evidence.append(b);}
- evidence.append(element('p','small-note',c.limit+' Still-frame gaps skip source time.'));
- layout.append(evidence,robotCounterpart(c));section.append(header,layout);root.append(section);
+function caseSequence(id,{compact=false}={}){
+ const c=capabilityCases.find(c=>c.id===id),root=element('div','case-sequence');if(!c)return root;
+ const head=element('div','case-heading');head.append(element('p','eyebrow',c.axis),element('h4','',id==='rapid'?'Watch the clock: 05 left → TIME UP.':id==='constraints'?'Bomb placed → health lost → attempt ends.':c.title));root.append(head);
+ const pair=element('div','case-pair'),left=element('div','case-evidence'),frames=element('div','frame-sequence');
+ let events=c.events.map((x,i)=>({x,i}));if(compact&&id==='constraints')events=events.filter(e=>[0,2,3].includes(e.i));
+ for(const {x:[sec,title,body],i} of events){const fig=element('figure'),img=element('img');img.src=`assets/evidence/${id}-${i}.webp`;img.alt=`${c.game}, source ${sec} s: ${title}`;img.loading='lazy';fig.append(img);const cap=element('figcaption');cap.append(element('span','frame-time',timeText(sec)),element('strong','',title));if(!compact)cap.append(element('span','',body));fig.append(cap);frames.append(fig);}
+ left.append(frames);
+ if(c.video){const b=element('button','text-button','Play the annotated sequence ↗');b.type='button';b.addEventListener('click',()=>openMedia({clip:`assets/evidence/${id}-annotated.mp4`,poster:`assets/evidence/${id}-0.webp`},c.game,c.limit+' Recorded excerpt with source clock, original speed.'));left.append(b);}
+ const note=element('details','evidence-notes');note.append(element('summary','','Source and interpretation'),element('p','media-note',c.limit+' Still-frame gaps skip source time.'));left.append(note);pair.append(left,robotCounterpart(c));root.append(pair);return root;
 }
-taskSelect.addEventListener('change',()=>chooseTask(taskSelect.value));
-document.querySelectorAll('[data-task]').forEach(b=>b.addEventListener('click',()=>chooseTask(b.dataset.task)));
+function featured(key){
+ const {game,task}=findTask(key),id=exactCases[key],article=element('article','featured-comparison');article.id=`demo-${game.id}-${task.number}`;
+ const heading=element('header','comparison-heading');heading.append(element('p','eyebrow',`${game.name} / ${lens(game,task)[1]}`),element('h3','',key==='tekken-8/3'?'The same deadline. Different outcomes.':'Doing one right thing can still break the task.'),element('p','',task.goal));
+ article.append(heading,comparisonGrid(game,task),caseSequence(id,{compact:true}));return article;
+}
+for(const key of ['tekken-8/3','isaac/4'])document.querySelector('#featured-comparisons').append(featured(key));
+const allTasks=taskLibrary.flatMap(g=>g.tasks.map(t=>({game:g,task:t,key:`${g.id}/${t.number}`})));
+function openComparison(key,caseId){const {game,task}=findTask(key);if(!task)return;prepareDialog(`${game.name} · ${task.title}`,task.goal+' Each video is an independent excerpt. Source scores are omitted where visual verification is unresolved.');dialog.classList.add('comparison-dialog');const media=document.querySelector('#dialog-media');media.append(comparisonGrid(game,task));const cid=caseId??exactCases[key];if(cid)media.append(caseSequence(cid));dialog.showModal();}
+const categories=[['all','All 19 tasks'],['rapid','Timing'],['constraints','Instructions'],['physics','Changed physics'],['spatial','Spatial relations'],['precision','Precise control'],['world','World modeling'],['feedback','Retries']];let activeCategory='all';
+for(const [key,label] of categories){const b=element('button','filter-chip',label);b.type='button';b.dataset.filter=key;b.addEventListener('click',()=>{activeCategory=key;renderWall();});document.querySelector('#gallery-filters').append(b);}
+let wallObserver;
+function renderWall(){
+ wallObserver?.disconnect();document.querySelectorAll('#task-wall video').forEach(v=>v.pause());
+ const motionAllowed=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(motionAllowed)wallObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)entry.target._startPreview?.();else entry.target._pausePreview?.();}},{threshold:.65});
+ const visible=allTasks.filter(({game,task})=>activeCategory==='all'||lens(game,task)[0]===activeCategory),wall=document.querySelector('#task-wall');wall.replaceChildren();
+ for(const {game,task,key} of visible){
+  const available=task.runs.filter(r=>r.clip),pick=available[0],{run}=mediaFor(pick),tile=element('button','task-tile');tile.type='button';tile.setAttribute('aria-label',`Compare six models: ${game.name}, task ${task.number}`);
+  const media=element('div','task-tile-media'),img=element('img');img.src=run.poster;img.alt=task.title;img.loading='lazy';media.append(img,element('span','tile-tag',`${run.model.split(' ')[0]} · excerpt`),element('span','tile-play','▶'));
+  const name=element('div','tile-copy');name.append(element('span','tile-axis',lens(game,task)[1]),element('strong','',task.title),element('span','tile-game',`${game.name} · ${available.length}/6 clips`));tile.append(media,name);tile.addEventListener('click',()=>openComparison(key));
+  let preview;
+  tile._startPreview=()=>{if(!motionAllowed||dialog.open)return;if(!preview){preview=makeVideo(run,`${game.name} preview`);preview.controls=false;preview.muted=true;preview.loop=true;preview.setAttribute('aria-hidden','true');preview.className='tile-preview';media.append(preview);}preview.play().catch(()=>{});};tile._pausePreview=()=>preview?.pause();tile.addEventListener('pointerenter',tile._startPreview);tile.addEventListener('pointerleave',tile._pausePreview);tile.addEventListener('focusout',tile._pausePreview);wall.append(tile);wallObserver?.observe(tile);
+ }
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===activeCategory)));document.querySelector('#collection-status').textContent=`Showing ${visible.length} tasks · missing videos are marked separately from unevaluated model positions.`;
+}
+renderWall();
 const diagnostics=[
- {id:'d1',label:'Physics',title:'Robustness depends on which physical parameter changes.',metric:'4/5 gravity settings',finding:'GPT succeeds at four of five gravity settings, but stronger braking reverses its lead over Claude.',method:'Vary gravity, braking and buoyancy from 0.5× to 1.5× the defaults.',note:'Separate games and task-specific scales. Single runs, unequal budgets and disclosed rules limit causal attribution.'},
- {id:'d2',label:'Memory',title:'Early requirements can survive intervening tasks.',metric:'71.4–100% adherence',finding:'GPT stays at 71.4–100% across the eight matched conditions. At the longest delay, GPT records 71.4% and Claude 57.4%.',method:'Seven games; competing requests before a delayed action; sequences up to two hours.',note:'Measures adherence under the tested history access, combining retrieval, priority and execution. A matched cue→delay→choice recording is pending.'},
- {id:'d3',label:'Retries',title:'Some initial failures are recoverable with more attempts.',metric:'36.8% vs 26.3%',finding:'GPT overtakes Claude by attempt three and ends at 36.8% cumulative success; Claude reaches 26.3%.',method:'Retain feedback and history across up to 25 attempts, with fixed weights. 19 tasks in nine games; two models use 12-task subsets.',note:'Cumulative success alone does not establish feedback learning; equal-budget history controls are needed.'},
- {id:'d4',label:'Timing',title:'Slowing the world helps some models, by different amounts.',metric:'6 speeds · 4 fighting games',finding:'GPT benefits broadly from slowdown; Claude peaks at 0.5×; Qwen remains below 5% mean opponent damage.',method:'Sweep 0.1× to 1× speed with game-time action duration and simulated horizon held fixed.',note:'The metric is opponent health depleted, not success rate. Slower worlds also permit more model calls.'}
+ {id:'d1',kicker:'D1 / CHANGED PHYSICS',title:'A model can handle one physical change and fail another.',lead:'GPT succeeds at four of five gravity settings. But stronger braking reverses its lead over Claude. Robustness is specific to the physical parameter being changed.',metric:['4/5','gravity settings solved by GPT'],method:'Gravity, braking torque and buoyancy are swept from 0.5× to 1.5× their defaults. These are task-specific scores from different games.',note:'Single runs, unequal budgets and disclosed rules limit causal attribution. Hollow Knight clips below illustrate changed gravity; the measured D1 sweep uses Human: Fall Flat, ETS 2 and Subnautica.'},
+ {id:'d2',kicker:'D2 / MEMORY UNDER INTERFERENCE',title:'New tasks do not always erase the first instruction.',lead:'With the tested history access, GPT follows the early requirement in 71.4–100% of cases across eight matched conditions. At the longest delay, GPT records 71.4% and Claude 57.4%.',metric:['71.4–100%','early-requirement adherence · GPT'],method:'The same seven games at each condition. Competing requests intervene before the delayed action; sequences can last up to two hours.',note:'Adherence combines retrieval, prioritization and execution. Raw seven-game means, no smoothing; source table dated 27 Nov 2026. The matched cue, intervening log and final-action recording are still pending.'},
+ {id:'d3',kicker:'D3 / RETAINED FEEDBACK, FIXED WEIGHTS',title:'The first failed attempt is not the final limit.',lead:'With history and feedback retained, later attempts recover some initial failures. GPT overtakes Claude by attempt three and ends at 36.8% cumulative success; Claude reaches 26.3%.',metric:['36.8%','cumulative task success · GPT'],method:'Up to 25 attempts on 19 tasks across nine games. DeepSeek and GLM use 12-task subsets.',note:'Cumulative success alone does not prove feedback learning. Equal-budget retries with cleared, retained and shuffled history are needed to isolate the feedback effect.'},
+ {id:'d4',kicker:'D4 / WORLD SPEED',title:'Give the same agent more time. Its performance can change.',lead:'GPT benefits broadly when the world slows. Claude peaks at 0.5×, while Qwen stays below 5% mean opponent damage. There is no shared speed cutoff across models.',metric:['0.1× → 1×','six world speeds · four fighting games'],method:'Game-time action duration and the simulated horizon stay fixed across speed conditions. The metric is opponent health depleted, not success rate.',note:'Slower worlds also allow more model calls. The curves do not isolate latency from call budget. The TEKKEN clips below illustrate three settings; the plot averages four fighting games.'}
 ];
+function paperPlot(d){const fig=element('figure','diagnostic-plot');const link=element('a');link.href=d.id==='d2'?'assets/studies/d2-matched.pdf':'assets/studies/diagnostics.pdf';link.target='_blank';link.rel='noopener';const img=element('img');img.src=d.id==='d2'?'assets/studies/d2-matched.svg':`assets/studies/${d.id}.webp`;img.alt=`${d.id.toUpperCase()} measured result: ${d.title}`;img.loading='lazy';link.append(img);fig.append(link,element('figcaption','media-note',d.id==='d2'?'Matched seven-game means · no smoothing · click to enlarge':'Original result panel from the paper · click to enlarge'));return fig;}
+function clipTriptych(clips,note){const group=element('div','clip-triptych');for(const c of clips){const fig=element('figure'),video=makeVideo(c,c.label);video.addEventListener('play',()=>pauseAll(group));fig.append(video,element('figcaption','',c.label));group.append(fig);}const root=element('div','related-clips');root.append(group,element('p','media-note',note));return root;}
+function feedbackPlayer(){const c=capabilityCases.find(c=>c.id==='feedback'),root=element('div','feedback-player');const video=makeVideo({clip:'assets/evidence/feedback-annotated.mp4',poster:'assets/evidence/feedback-0.webp'},'Claude Dying Light setback: grip, stamina warning, below the ledge');video.addEventListener('play',()=>pauseAll(root));const caption=element('p','event-caption','82.2 s · The edge is gripped. Contact is visible; a stable arrival is not secured.');const buttons=element('div','event-buttons');const times=[2.2,18.6,34.9];
+ c.events.forEach(([sec,title,body],i)=>{const b=element('button','',title);b.type='button';b.addEventListener('click',()=>{const seek=()=>{video.currentTime=times[i];};if(video.readyState>=1)seek();else video.addEventListener('loadedmetadata',seek,{once:true});pauseAll(root);video.play().catch(()=>{});});buttons.append(b);});
+ video.addEventListener('timeupdate',()=>{const i=video.currentTime<18.6?0:video.currentTime<34.9?1:2;if(video.currentTime<2.2){caption.textContent='Approaching the rock edge · source clock 80 s onward';buttons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));return;}const [sec,title,body]=c.events[i];caption.textContent=`${sec} s · ${title}. ${body}`;buttons.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));});
+ root.append(video,caption,buttons,element('p','media-note','One selected attachment: a setback that feedback could address. This clip does not demonstrate a later improvement.'));return root;}
 for(const d of diagnostics){
- const article=element('article','diagnostic-card');article.id=`diagnostic-${d.id}`;
- article.append(element('p','eyebrow',`${d.id.toUpperCase()} / ${d.label}`),element('h3','',d.title),element('p','diagnostic-metric',d.metric),element('p','diagnostic-finding',d.finding));
- const fig=element('figure','paper-figure'),link=element('a');link.href=d.id==='d2'?'assets/studies/d2-matched.pdf':'assets/studies/diagnostics.pdf';link.target='_blank';link.rel='noopener';const img=element('img');img.src=d.id==='d2'?'assets/studies/d2-matched.svg':`assets/studies/${d.id}.webp`;img.alt=d.id==='d2'?'Matched seven-game D2 adherence across eight interference conditions, raw means without smoothing':`${d.id.toUpperCase()} original paper result: ${d.label}`;img.loading='lazy';link.append(img);fig.append(link);if(d.id==='d2')fig.append(element('figcaption','','Matched seven-game author table · 27 Nov 2026 · raw means, no smoothing'));article.append(fig,element('p','diagnostic-method',d.method));
+ const article=element('article','diagnostic-story');article.id=`diagnostic-${d.id}`;const head=element('header','story-heading');const copy=element('div');copy.append(element('p','eyebrow',d.kicker),element('h3','',d.title),element('p','story-lead',d.lead));const number=element('p','story-metric');number.append(element('strong','',d.metric[0]),element('span','',d.metric[1]));head.append(copy,number);article.append(head);
  if(d.id==='d2'){
-  const memory=element('div','memory-pair');const chain=element('div','memory-chain');chain.append(element('strong','','Earlier cue → interference → delayed choice'),element('p','','The aggregate is measured. The original cue, elapsed log and matched final action are still needed for an annotated forgetting case.'));
-  const robot=element('figure');const img=element('img');img.src='assets/evidence/robot-memory.webp';img.alt='Robot memory task design: color cues are covered before containers are swapped';img.loading='lazy';robot.append(img,element('figcaption','','Robot counterpart: remember the covered cue · task design'));memory.append(chain,robot);article.append(memory);
+  const pair=element('div','memory-story');pair.append(paperPlot(d),robotCounterpart(capabilityCases.find(c=>c.id==='memory')));article.append(pair);const chain=element('div','memory-chain');for(const [label,desc] of [['Earlier cue','What must be remembered?'],['Intervening work','How long, and what happened in between?'],['Delayed choice','Which earlier fact does the final action use?']]){const e=element('div');e.append(element('strong','',label),element('span','',desc));chain.append(e);}article.append(chain,element('p','media-note','Case recording and log pending. The result above is measured aggregate evidence; the robot panel illustrates the task demand.'));
+ }else if(d.id==='d3'){
+  article.append(paperPlot(d));const scene=element('div','retry-scene');const intro=element('div');intro.append(element('p','eyebrow','WHAT A SETBACK LOOKS LIKE'),element('h4','','Grip → stamina warning → progress lost.'),element('p','','In this Claude trajectory, touching the far ledge does not finish the crossing. A useful next attempt would have to change what produced this setback.'));scene.append(intro,feedbackPlayer());article.append(scene);
+ }else{
+  article.append(paperPlot(d));
+  const clips=d.id==='d1'?['normal','heavy','light'].map((id,i)=>({clip:`assets/gravity-${id}.mp4`,poster:`assets/gravity-${id}.jpg`,label:['GPT · normal gravity, 1.0g','GPT · higher gravity, 1.5g','GPT · lower gravity, 0.2g'][i]})):[1,2,3].map((num,i)=>{const {task}=findTask(`tekken-8/${num}`),run=task.runs.find(r=>r.model==='GPT-6 Astra');return {...run,label:`GPT · TEKKEN 8 at ${[.1,.25,.5][i]}× speed`};});
+  article.append(clipTriptych(clips,d.id==='d1'?'Illustrative trajectories in Hollow Knight; the plotted D1 sweeps use three different games. These frames do not certify an endpoint.':'Related TEKKEN examples. Independent runs and source clocks; the measured curve averages four fighting games.'));
+  const bridge=element('div','diagnostic-robot');bridge.append(element('div','',d.id==='d1'?'Why a robot needs it: changing a ramp changes the motion needed to reach the same target.':'Why a robot needs it: a moving target creates a grasp window that can expire while the agent decides.'),robotCounterpart(capabilityCases.find(c=>c.id===(d.id==='d1'?'physics':'rapid'))));article.append(bridge);
  }
- const details=element('details','data-details');details.append(element('summary','','Interpretation and limits'),element('p','small-note',d.note));article.append(details);document.querySelector('#diagnostic-panels').append(article);
+ const limits=element('details','data-details');limits.append(element('summary','','Experiment setup and interpretation'),element('p','',d.method),element('p','',d.note));article.append(limits);document.querySelector('#diagnostic-stories').append(article);
 }
-const generation=document.querySelector('#generation-clips');
-for(const [id,label] of [['gpt','GPT → H3'],['claude','Claude → H3'],['gemini','Gemini → H3'],['native_h3','H3 direct']]){
- const fig=element('figure'),run={clip:`assets/studies/generation-${id}.mp4`,poster:`assets/studies/generation-${id}.jpg`};const video=makeVideo(run,label);video.addEventListener('play',()=>pauseAll(fig));fig.append(video,element('figcaption','',label));generation.append(fig);
-}
-function openHash(){
- const hash=location.hash;
- const match=/^#demo-(.+)-(\d+)$/.exec(hash);if(match){chooseTask(`${match[1]}/${match[2]}`,{scroll:true});return;}
- const caseMatch=/^#case-(.+)$/.exec(hash);if(caseMatch){const entry=Object.entries(exactCases).find(([k,v])=>v===caseMatch[1]);if(entry)chooseTask(entry[0],{scroll:true});else if(caseMatch[1]==='world')chooseTask('isaac/4',{scroll:true,caseId:'world'});else if(caseMatch[1]==='memory')document.querySelector('#diagnostic-d2').scrollIntoView();return;}
- if(['#demos','#task-library','#raw-library','#capability-cases'].includes(hash))document.querySelector('#main-experiments').scrollIntoView();
-}
-chooseTask('tekken-8/3');window.addEventListener('hashchange',openHash);openHash();
+for(const [id,label] of [['gpt','GPT → H3'],['claude','Claude → H3'],['gemini','Gemini → H3'],['native_h3','H3 direct']]){const fig=element('figure'),v=makeVideo({clip:`assets/studies/generation-${id}.mp4`,poster:`assets/studies/generation-${id}.jpg`},label);v.addEventListener('play',()=>pauseAll(fig));fig.append(v,element('figcaption','',label));document.querySelector('#generation-clips').append(fig);}
+function openHash(){const hash=location.hash;const match=/^#demo-(.+)-(\d+)$/.exec(hash);if(match&&!['tekken-8/3','isaac/4'].includes(`${match[1]}/${match[2]}`))openComparison(`${match[1]}/${match[2]}`);const cases=/^#case-(.+)$/.exec(hash);if(cases){if(cases[1]==='memory')document.querySelector('#diagnostic-d2').scrollIntoView();else{const entry=Object.entries(exactCases).find(([k,v])=>v===cases[1]);if(entry)openComparison(entry[0]);else if(cases[1]==='world')openComparison('isaac/4','world');}}}
+window.addEventListener('hashchange',openHash);openHash();

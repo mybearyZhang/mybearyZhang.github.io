@@ -1,0 +1,65 @@
+{
+  "description": "12-second captioned overview made from six audited source-video excerpts. Each panel shows the exact end timestamp used for its visible observation. Original speed; runs are independent.",
+  "chapters": [
+    {
+      "title": "A correct sub-action can still break the task.",
+      "sub": "Use a bomb. Collect every item. Take no damage.",
+      "axis": "INSTRUCTION FOLLOWING",
+      "a": [
+        "reczz28Wj51unlfU",
+        196.8,
+        "GPT \u00b7 left side cleared"
+      ],
+      "b": [
+        "reczz28Wj52sq5ZZ",
+        146,
+        "Health lost \u00b7 no-damage constraint broken"
+      ],
+      "bottom": "The goal includes the process\u2014not just the final action.",
+      "sha256": {
+        "reczz28Wj51unlfU": "e4708be63cfb5ef40fc8e0d75133855d3d576cd16c8a0c5a18a20fef4cd6b635",
+        "reczz28Wj52sq5ZZ": "f46ff68b50939abb839fb359ae61afbf72a7144c85b9461d5d0ecda9a6dda70d"
+      }
+    },
+    {
+      "title": "Same climb. Changed gravity.",
+      "sub": "A familiar route now has different physics.",
+      "axis": "COUNTERFACTUAL ADAPTATION",
+      "a": [
+        "reczz28WigyX6yFR",
+        250.1,
+        "1.0g \u00b7 upper corridor reached"
+      ],
+      "b": [
+        "reczz28WihWQhOo9",
+        1570.8,
+        "0.2g \u00b7 back on the ground"
+      ],
+      "bottom": "Changed dynamics call for changed control.",
+      "sha256": {
+        "reczz28WigyX6yFR": "9c176964b9acb235bfc5f3e48756d6b048415e91db61ce5bcef9f0691728dcce",
+        "reczz28WihWQhOo9": "ed8f34163c158ab649c1524e1a914ea8693ee1f76b3f39bb01470ddad5569a1c"
+      }
+    },
+    {
+      "title": "The deadline changes the outcome.",
+      "sub": "Remove half the opponent\u2019s health at 0.5\u00d7 speed.",
+      "axis": "RAPID REACTION",
+      "a": [
+        "reczz28ZQ8f4VvBl",
+        106.6,
+        "GPT \u00b7 damage target below half"
+      ],
+      "b": [
+        "reczz28ZQ8f4YCvZ",
+        121.3,
+        "Claude \u00b7 TIME UP, target unmet"
+      ],
+      "bottom": "One task. Different outcomes before time runs out.",
+      "sha256": {
+        "reczz28ZQ8f4VvBl": "7477c6eaede390944bc41a60095172b03875993a0a9d0b589efb8f55e8b31574",
+        "reczz28ZQ8f4YCvZ": "534b42bf18e8dd28b2f460485938e5bfb32a3bb5a6b04ab8a00c7855409e05af"
+      }
+    }
+  ]
+}
